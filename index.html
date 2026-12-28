@@ -120,6 +120,8 @@ tailwind.config = {
         <button data-tab="economy" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">💰 Экономика</button>
         <button data-tab="events" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">🎁 Ивенты</button>
         <button data-tab="voice" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">🎙 Войс-чат</button>
+        <button data-tab="tops" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">🏆 Топы</button>
+        <button data-tab="gallery" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">📸 Галерея</button>
       </nav>
     </div>
   </header>
@@ -377,6 +379,20 @@ tailwind.config = {
         </div>
       </div>
     </section>
+
+    <!-- ==================== SECTION 9: TOPS ==================== -->
+    <section id="tops" class="py-10">
+      <h2 class="text-2xl md:text-3xl font-black mb-4"><span class="neon-text-g">🏆 Топы игроков</span></h2>
+      <p class="text-xs text-gray-500 mb-3">Показываются демо-данные. При подключении бэкенда (<code>/api/tops</code>) таблицы подтянут реальную статистику.</p>
+      <div id="topsGrid" class="grid md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== SECTION 10: GALLERY ==================== -->
+    <section id="gallery" class="py-10">
+      <h2 class="text-2xl md:text-3xl font-black mb-2"><span class="neon-text-b">📸 Галерея сервера</span></h2>
+      <p class="text-xs text-gray-500 mb-4">Скриншоты со спавна и с ивентов. Реальные картинки будут лежать в <code>assets/img/</code> (см. <code>onerror</code>-фоллбэк).</p>
+      <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] md:auto-rows-[200px] gap-3"></div>
+    </section>
   </main>
 
   <!-- ==================== FOOTER ==================== -->
@@ -423,7 +439,7 @@ async function copyIp() {
 }
 
 /* ================= TABS ================= */
-const sections = ['home','online','profile','updates','commands','economy','events','voice'];
+const sections = ['home','online','profile','updates','commands','economy','events','voice','tops','gallery'];
 function activateTab(name, scroll=false) {
   $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   if (scroll) {
@@ -450,18 +466,36 @@ const DEMO_PLAYERS = [
   {name:'mfaker_',     status:'в игре'},
   {name:'kosctya67',   status:'афк'},
 ];
+// Реальный статус сервера через бесплатный Minecraft Status API (mcsrvstat.us)
+const SERVER_STATUS_URL = 'https://api.mcsrvstat.us/3/pidorSMP.aternos.me:44087';
 async function loadOnline() {
-  let players = null, demo = false;
+  let players = null, demo = false, serverOnline = null, offlineMsg = '', serverMax = null;
   try {
-    const r = await fetch('/api/online');
-    if (r.ok) { players = await r.json(); }
-  } catch (e) { /* нет бэкенда */ }
+    const r = await fetch(SERVER_STATUS_URL);
+    if (r.ok) {
+      const data = await r.json();
+      serverOnline = !!data.online;
+      serverMax = data.players?.max || null;
+      if (serverOnline && Array.isArray(data.players?.list) && data.players.list.length) {
+        players = data.players.list.map(p => ({ name: p.name, status: 'в игре' }));
+      } else if (serverOnline) {
+        players = []; // сервер онлайн, но никого нет
+      } else {
+        offlineMsg = 'Сервер сейчас оффлайн (Aternos), показаны демо-данные';
+      }
+    }
+  } catch (e) { /* нет сети/CORS */ offlineMsg = 'Не удалось получить статус, показаны демо-данные'; }
   if (!players) { players = DEMO_PLAYERS; demo = true; }
   const grid = $('#onlineGrid');
-  $('#onlineBadge').textContent = `Сейчас онлайн: ${players.length}`;
-  $('#onlineCountHero').textContent = players.length;
-  $('#demoNote').classList.toggle('hidden', !demo);
-  if (!players.length) {
+  const count = (players.length || 0);
+  $('#onlineBadge').textContent = `Сейчас онлайн: ${count}`;
+  $('#onlineCountHero').textContent = count;
+  const serverState = serverOnline === true ? 'ok' : (serverOnline === false ? 'off' : 'unknown');
+  $('#demoNote').textContent = (demo || offlineMsg)
+    ? ('⚠ ' + (offlineMsg || 'Демо-режим: показаны мок-данные. Реальные игроки при подключении /api/online.'))
+    : `✓ Сервер онлайн${serverMax ? ' · макс. ' + serverMax : ''} · данные реальные`;
+  $('#demoNote').classList.toggle('hidden', !(demo || offlineMsg));
+  if (!count) {
     grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-bg-800 border border-neon-blue/40 text-center text-gray-300">
       🫤 Сейчас никого нет на сервере, заходи первым! <br><span class="text-xs text-gray-500">${demo?'(демо-данные)':''}</span></div>`;
     return;
@@ -487,6 +521,61 @@ async function loadOnline() {
   }));
 }
 function copyText(t){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); }
+
+/* ================= Tops ================= */
+const TOPS = [
+  { title:'💰 Богатейшие', icon:'💰', color:'gold', data:[
+      {name:'M0nesyXDonk', val:'12 340 Минитов'},
+      {name:'Nirf676767',  val:'8 950 Минитов'},
+      {name:'mfaker_',     val:'7 620 Минитов'},
+      {name:'kosctya67',   val:'4 100 Минитов'}]},
+  { title:'⚔️ По убийствам', icon:'⚔️', color:'pink', data:[
+      {name:'mfaker_',     val:'47 убийств'},
+      {name:'M0nesyXDonk', val:'39 убийств'},
+      {name:'kosctya67',   val:'25 убийств'},
+      {name:'Nirf676767',  val:'18 убийств'}]},
+  { title:'🎯 По миссиям', icon:'🎯', color:'blue', data:[
+      {name:'Nirf676767',  val:'7/8 миссий'},
+      {name:'M0nesyXDonk', val:'5/8 миссий'},
+      {name:'mfaker_',     val:'4/8 миссий'},
+      {name:'kosctya67',   val:'2/8 миссий'}]},
+];
+function renderTops() {
+  $('#topsGrid').innerHTML = TOPS.map(t => {
+    const color = t.color==='gold' ? 'text-neon-gold' : t.color==='pink' ? 'text-neon-pink' : 'text-neon-blue';
+    const rows = t.data.map((p,i) => `
+      <div class="flex items-center gap-3 py-1.5 px-2 rounded-lg ${i===0?'bg-neon-purple/15 border border-neon-purple/40':''}">
+        <span class="w-6 text-center font-black ${i===0?'text-neon-purple':i<3?'text-neon-gold':'text-gray-500'}">${i+1}</span>
+        <img src="https://mc-heads.net/avatar/${encodeURIComponent(p.name)}/32" alt="" class="w-7 h-7 rounded bg-bg-700" loading="lazy" onerror="this.parentElement.insertBefore(donkAvatarSvg(), this.nextSibling); this.remove()">
+        <span class="flex-1 truncate font-semibold">${esc(p.name)}</span>
+        <span class="text-xs ${color} whitespace-nowrap">${esc(p.val)}</span>
+      </div>`).join('');
+    return `<div class="p-4 rounded-2xl bg-bg-800 border border-neon-purple/30">
+      <h3 class="font-black mb-2 ${color}">${t.icon} ${esc(t.title)}</h3>
+      <div class="space-y-1">${rows}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ================= Gallery ================= */
+const GALLERY_SLOTS = [
+  {src:'assets/img/spawn.png',  label:'Спавн', span:'row-span-2'},
+  {src:'assets/img/adrop.png',  label:'Аирдроп', span:''},
+  {src:'assets/img/mogger.png', label:'Меч Mogger', span:''},
+  {src:'assets/img/event.png',  label:'Сокровище', span:''},
+  {src:'assets/img/voice.png',  label:'Войс-чат', span:''},
+  {src:'assets/img/fireballs.png', label:'Фаерболы', span:''},
+  {src:'assets/img/top.png',    label:'Топы', span:'row-span-2'},
+];
+function renderGallery() {
+  $('#galleryGrid').innerHTML = GALLERY_SLOTS.map(g => `
+    <figure class="relative overflow-hidden rounded-xl bg-bg-800 border border-neon-blue/30 ${g.span}">
+      <img src="${esc(g.src)}" alt="${esc(g.label)}" loading="lazy"
+           class="absolute inset-0 w-full h-full object-cover"
+           onerror="this.outerHTML='<div class=&quot;absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neon-purple/20 to-bg-700&quot;><span class=&quot;text-sm text-neon-blue px-2 text-center&quot;>${esc(g.label)}<br><span class=&quot;text-[10px] text-gray-500&quot;>добавь скрин сюда</span></span></div>';">
+      <figcaption class="absolute bottom-0 inset-x-0 p-2 text-xs font-bold bg-bg-900/70 backdrop-blur">${esc(g.label)}</figcaption>
+    </figure>`).join('');
+}
 
 /* ================= Commands ================= */
 const COMMANDS = [
@@ -644,6 +733,8 @@ $('#resetVisualBtn').addEventListener('click', () => {
 
 /* ================= Init ================= */
 loadOnline();
+renderTops();
+renderGallery();
 const hash = location.hash.replace('#','');
 if (sections.includes(hash)) activateTab(hash);
 </script>
