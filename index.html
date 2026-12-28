@@ -3,125 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PidorSMP — Minecraft сервер 1.21.11</title>
+<title>PidorSMP — главная | Minecraft сервер 1.21.11</title>
 <meta name="description" content="PidorSMP — Minecraft-сервер 1.21.11: выживание, аирдропы, миссии, кастомные предметы, голосовой чат. IP: pidorSMP.aternos.me:44087">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        neon: {
-          purple: '#8A2BE2',
-          pink: '#FF69B4',
-          gold: '#FFD700',
-          blue: '#00BFFF',
-        },
-        bg: { 900: '#0a0612', 800: '#120a1f', 700: '#1a1030' },
-      },
-      fontFamily: {
-        display: ['"Segoe UI"', 'system-ui', 'sans-serif'],
-      },
-    },
-  },
+  theme: { extend: {
+    colors: { neon: { purple:'#8A2BE2', pink:'#FF69B4', gold:'#FFD700', blue:'#00BFFF' }, bg: { 900:'#0a0612', 800:'#120a1f', 700:'#1a1030' } },
+  }},
 };
 </script>
-<style>
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; }
-  .clip-slant { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-  .neon-border { box-shadow: 0 0 12px rgba(138,43,226,.55), inset 0 0 12px rgba(0,191,255,.18); }
-  .neon-text-p { text-shadow: 0 0 6px rgba(138,43,226,.9), 0 0 18px rgba(138,43,226,.5); }
-  .neon-text-b { text-shadow: 0 0 6px rgba(0,191,255,.9), 0 0 18px rgba(0,191,255,.5); }
-  .neon-text-g { text-shadow: 0 0 6px rgba(255,215,0,.9), 0 0 18px rgba(255,215,0,.4); }
-  .gradient-text { background: linear-gradient(90deg,#8A2BE2,#FF69B4,#FFD700,#00BFFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .bg-grid { background-image: linear-gradient(rgba(0,191,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,191,255,.05) 1px, transparent 1px); background-size: 44px 44px; }
-  .tab-btn.active { background: rgba(138,43,226,.25); border-color: rgba(138,43,226,.9); color:#fff; box-shadow: 0 0 14px rgba(138,43,226,.5); }
-  .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
-  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(138,43,226,.6); border-radius: 999px; }
-  @keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
-  .animate-float { animation: float 4s ease-in-out infinite; }
-  @keyframes pulseGlow { 0%,100%{ opacity:.75;} 50%{ opacity:1;} }
-  .animate-pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
-</style>
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
-<!-- ============ SVG donk assets (fallback) ============
-  Для работы без PNG. Три варианта: donk-hero (крупный),
-  donk-avatar (аватар), donk-voice (с мегафоном/волнами).
-  Переиспользуем <defs> в блоке ниже. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="donkMane" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8A2BE2"/><stop offset="1" stop-color="#FF69B4"/>
-    </linearGradient>
-    <linearGradient id="donkBody" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a2a5a"/><stop offset="1" stop-color="#241741"/>
-    </linearGradient>
-    <filter id="donkGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <!-- donk head reusable group, size assumes viewBox 0 0 120 120 -->
-    <g id="donkHead">
-      <!-- ears -->
-      <path d="M38 26 L30 4 L50 16 Z" fill="url(#donkBody)" stroke="#8A2BE2" stroke-width="2"/>
-      <path d="M82 26 L90 4 L70 16 Z" fill="url(#donkBody)" stroke="#8A2BE2" stroke-width="2"/>
-      <!-- inner ears -->
-      <path d="M39 22 L33 8 L47 17 Z" fill="#FF69B4" opacity=".8"/>
-      <path d="M81 22 L87 8 L73 17 Z" fill="#FF69B4" opacity=".8"/>
-      <!-- head -->
-      <ellipse cx="60" cy="66" rx="34" ry="38" fill="url(#donkBody)" stroke="#FFD700" stroke-width="2.5"/>
-      <!-- mane -->
-      <path d="M30 40 Q20 30 34 24 M90 40 Q100 30 86 24" fill="none" stroke="url(#donkMane)" stroke-width="4" stroke-linecap="round"/>
-      <!-- muzzle -->
-      <rect x="47" y="80" width="26" height="16" rx="8" fill="#4a3a74" stroke="#00BFFF" stroke-width="2"/>
-      <circle cx="56" cy="87" r="2" fill="#FFD700"/>
-      <circle cx="64" cy="87" r="2" fill="#FFD700"/>
-      <!-- eyes -->
-      <circle cx="47" cy="60" r="7" fill="#0a0612" stroke="#00BFFF" stroke-width="2"/>
-      <circle cx="73" cy="60" r="7" fill="#0a0612" stroke="#00BFFF" stroke-width="2"/>
-      <circle cx="49" cy="58" r="2.6" fill="#00BFFF"/>
-      <circle cx="75" cy="58" r="2.6" fill="#00BFFF"/>
-      <!-- flower accessory -->
-      <circle cx="60" cy="34" r="3" fill="#FFD700"/>
-    </g>
-  </defs>
-</svg>
+<body data-page="home" class="bg-bg-900 text-gray-100 min-h-screen bg-grid">
 
-<body class="bg-bg-900 text-gray-100 min-h-screen bg-grid">
-  <!-- ==================== HEADER / NAV ==================== -->
-  <header id="top" class="sticky top-0 z-50 bg-bg-900/90 backdrop-blur border-b border-neon-purple/30">
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-bg-900/90 backdrop-blur border-b border-neon-purple/30">
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex items-center justify-between h-16">
-        <a href="#top" class="flex items-center gap-2 font-extrabold tracking-wide">
-          <span class="w-9 h-9 inline-block">
-            <svg viewBox="0 0 120 120" class="w-full h-full"><use href="#donkHead"/></svg>
-          </span>
-          <span class="text-xl">
+        <a href="index.html" class="flex items-center gap-3 font-extrabold tracking-wide" style="min-width:0">
+          <span class="w-9 h-9 shrink-0" data-donk="36"></span>
+          <span class="text-xl truncate">
             <span class="gradient-text">PidorSMP</span>
             <span class="hidden sm:inline text-xs text-neon-blue align-middle ml-2">v1.21.11</span>
           </span>
         </a>
-        <div class="flex items-center gap-3">
-          <button id="copyIpBtn" class="text-xs md:text-sm px-3 py-2 rounded-lg bg-neon-purple/20 border border-neon-purple/60 hover:bg-neon-purple/40 transition font-semibold" title="Скопировать IP">
-            <span class="block sm:hidden">IP</span>
-            <span class="hidden sm:block">pidorSMP.aternos.me:44087</span>
-          </button>
-        </div>
+        <button data-copy-ip class="text-xs md:text-sm px-3 py-2 rounded-lg bg-neon-purple/20 border border-neon-purple/60 hover:bg-neon-purple/40 transition font-semibold shrink-0" title="Скопировать IP">
+          <span class="sm:hidden">IP</span>
+          <span class="hidden sm:inline">pidorSMP.aternos.me:44087</span>
+        </button>
       </div>
-      <!-- TABS -->
-      <nav id="tabs" class="flex gap-1 overflow-x-auto scrollbar-thin pb-2 -mx-1 px-1">
-        <button data-tab="home" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">🏠 Главная</button>
-        <button data-tab="online" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">👥 Кто играет</button>
-        <button data-tab="profile" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">👤 Профиль</button>
-        <button data-tab="updates" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">🚀 Обновление</button>
-        <button data-tab="commands" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">⚡ Команды</button>
-        <button data-tab="economy" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">💰 Экономика</button>
-        <button data-tab="events" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">🎁 Ивенты</button>
-        <button data-tab="voice" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">🎙 Войс-чат</button>
-        <button data-tab="tops" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">🏆 Топы</button>
-        <button data-tab="gallery" class="tab-btn px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm transition">📸 Галерея</button>
+      <!-- NAV -->
+      <nav class="flex gap-1 overflow-x-auto scrollbar-thin pb-2 -mx-1 px-1">
+        <a data-nav="home"     href="index.html"    class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🏠 Главная</a>
+        <a data-nav="online"   href="online.html"   class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">👥 Кто играет</a>
+        <a data-nav="profile"  href="profile.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">👤 Профиль</a>
+        <a data-nav="updates"  href="updates.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🚀 Обновление</a>
+        <a data-nav="commands" href="commands.html" class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">⚡ Команды</a>
+        <a data-nav="economy"  href="economy.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">💰 Экономика</a>
+        <a data-nav="events"   href="events.html"   class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🎁 Ивенты</a>
+        <a data-nav="voice"    href="voice.html"    class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🎙 Войс-чат</a>
+        <a data-nav="tops"     href="tops.html"     class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🏆 Топы</a>
       </nav>
     </div>
   </header>
@@ -131,267 +54,94 @@ tailwind.config = {
 
   <main class="max-w-6xl mx-auto px-4 pb-16">
 
-    <!-- ==================== SECTION 1: HERO ==================== -->
-    <section id="home" class="py-10 md:py-16">
-      <div class="grid md:grid-cols-2 gap-8 items-center">
+    <!-- ==================== HERO ==================== -->
+    <section class="py-10 md:py-16">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
         <div>
-          <p class="text-neon-blue font-semibold tracking-widest uppercase text-sm mb-2 animate-pulse-glow">● Сервер онлайн (Aternos)</p>
+          <p class="text-neon-blue font-semibold tracking-widest uppercase text-sm mb-2 animate-pulse-glow">◆ Аternos-выживание · 1.21.11</p>
           <h1 class="text-4xl md:text-6xl font-black leading-tight">
             <span class="gradient-text neon-text-p">PidorSMP</span>
           </h1>
-          <p class="mt-3 text-gray-300 text-lg">Выживание на <span class="text-neon-gold font-bold">1.21.11</span> с аирдропами, миссиями, кастомными предметами и голосовым чатом. Заходи — у нас весело.</p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full bg-neon-blue/10 border border-neon-blue/60 text-neon-blue text-sm">IP: pidorSMP.aternos.me:44087</span>
-            <button data-copy-ip class="px-4 py-1 rounded-full bg-neon-purple/20 border border-neon-purple/60 text-white text-sm hover:bg-neon-purple/40 transition">Скопировать IP</button>
+          <p class="mt-4 text-gray-300 text-lg">Выживание на <span class="text-neon-gold font-bold">1.21.11</span>: аирдропы, миссии, донатный магазин, экономика и голосовой чат. Заходи — у нас весело и громко на весь войс.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button data-copy-ip class="px-5 py-2.5 rounded-xl bg-neon-purple hover:bg-neon-purple/80 transition font-bold neon-border">⚡ Скопировать IP</button>
+            <a href="online.html" class="px-5 py-2.5 rounded-xl bg-neon-blue/15 border border-neon-blue/60 hover:bg-neon-blue/30 transition font-bold">Кто сейчас в игре →</a>
           </div>
           <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
             <div class="p-3 rounded-xl bg-bg-800 border border-neon-purple/40"><div class="text-2xl font-black text-neon-purple">1.21.11</div><div class="text-xs text-gray-400">Версия</div></div>
-            <div class="p-3 rounded-xl bg-bg-800 border border-neon-pink/40"><div class="text-2xl font-black text-neon-pink" id="onlineCountHero">?</div><div class="text-xs text-gray-400">Онлайн</div></div>
-            <div class="p-3 rounded-xl bg-bg-800 border border-neon-gold/40"><div class="text-2xl font-black text-neon-gold">24/7</div><div class="text-xs text-gray-400">Aternos*</div></div>
-            <div class="p-3 rounded-xl bg-bg-800 border border-neon-blue/40"><div class="text-2xl font-black text-neon-blue">V</div><div class="text-xs text-gray-400">Войс-чат</div></div>
+            <div class="p-3 rounded-xl bg-bg-800 border border-neon-pink/40"><div class="text-2xl font-black text-neon-pink" id="onlineCountHero">…</div><div class="text-xs text-gray-400">Онлайн</div></div>
+            <div class="p-3 rounded-xl bg-bg-800 border border-neon-gold/40"><div class="text-2xl font-black text-neon-gold">&#127795;</div><div class="text-xs text-gray-400">Аирдропы</div></div>
+            <div class="p-3 rounded-xl bg-bg-800 border border-neon-blue/40"><div class="text-2xl font-black text-neon-blue">V</div><div class="text-xs text-gray-400">Войс</div></div>
           </div>
-          <p class="mt-3 text-xs text-gray-500">* Aternos-хостинг может быть офлайн или в очереди — если сервер не пингуется, просто зайди позже или напиши админу.</p>
+          <p class="mt-3 text-xs text-gray-500">* Aternos может быть оффлайн или в очереди — просто зайди позже. IP: <button data-copy-ip class="text-neon-blue hover:underline">pidorSMP.aternos.me:44087</button></p>
         </div>
-        <!-- donk hero -->
+        <!-- donk CS2 hero -->
         <div class="flex items-center justify-center">
-          <div class="animate-float">
-            <div class="w-56 h-56 md:w-80 md:h-80 filter drop-shadow-[0_0_30px_rgba(138,43,226,.6)]">
-              <svg viewBox="0 0 200 200" class="w-full h-full">
-                <circle cx="100" cy="100" r="96" fill="none" stroke="url(#donkMane)" stroke-width="3" opacity=".5" stroke-dasharray="6 8"/>
-                <circle cx="100" cy="100" r="86" fill="#120a1f"/>
-                <g transform="translate(40,40) scale(1)"><use href="#donkHead" filter="url(#donkGlow)"/></g>
-                <text x="100" y="132" text-anchor="middle" font-size="20" font-weight="900" fill="#00BFFF" filter="url(#donkGlow)">PidorSMP</text>
-              </svg>
-            </div>
-          </div>
+          <div class="w-56 h-56 md:w-80 md:h-80 animate-float filter drop-shadow-[0_0_35px_rgba(138,43,226,.55)]" data-donk="big"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 2: ONLINE ==================== -->
-    <section id="online" class="py-10">
-      <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
-        <h2 class="text-2xl md:text-3xl font-black"><span class="neon-text-b">Кто сейчас играет</span></h2>
-        <span id="onlineBadge" class="px-3 py-1 rounded-full bg-neon-blue/10 border border-neon-blue/60 text-neon-blue font-bold text-sm">Сейчас онлайн: —</span>
-      </div>
-      <div id="demoNote" class="hidden text-xs text-gray-500 mb-3">⚠ Демо-режим: показаны мок-данные. Реальные игроки появятся при подключении бэкенда (<code>/api/online</code>).</div>
-      <div id="onlineGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-    </section>
-
-    <!-- ==================== SECTION 3: PROFILE ==================== -->
-    <section id="profile" class="py-10">
-      <h2 class="text-2xl md:text-3xl font-black mb-2"><span class="neon-text-p">Профиль / вход по нику</span></h2>
-
-      <!-- Login form -->
-      <div id="loginWrap" class="max-w-md mt-6 p-5 rounded-2xl bg-bg-800 border border-neon-purple/40">
-        <label class="block text-sm text-gray-300 mb-1" for="nickInput">Введите ник Minecraft</label>
-        <div class="flex gap-2">
-          <input id="nickInput" type="text" maxlength="16" placeholder="Например: Notch"
-                 class="flex-1 px-3 py-2 rounded-lg bg-bg-700 border border-neon-blue/50 focus:outline-none focus:ring-2 focus:ring-neon-blue" autocomplete="off">
-          <button id="loginBtn" class="px-4 py-2 rounded-lg bg-neon-purple hover:bg-neon-purple/80 transition font-bold">Войти</button>
+    <!-- ==================== ЧЕМ ЗАНИМАТЬСЯ ==================== -->
+    <section class="py-8">
+      <h2 class="text-2xl md:text-3xl font-black mb-5"><span class="neon-text-b">Чем тут заниматься</span></h2>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-purple/40 hover:border-neon-purple transition">
+          <div class="text-3xl">🪂</div>
+          <h3 class="mt-2 font-black text-neon-purple">Аирдропы</h3>
+          <p class="text-sm text-gray-400 mt-1">Запускай <code>/adrop</code>, следи за боссбаром — и забирай лут из дымящегося сундука за 5 минут.</p>
         </div>
-        <p id="loginMsg" class="text-sm mt-2 hidden"></p>
-        <p class="text-xs text-gray-500 mt-3">Проверка: формат → Mojang API → «играл ли на сервере». Если ник не найден или неизвестен серверу — выйдет понятное сообщение.</p>
-      </div>
-
-      <!-- Profile card -->
-      <div id="profileCard" class="hidden mt-6 grid md:grid-cols-2 gap-6">
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-pink/40">
-          <div class="flex items-center gap-4">
-            <img id="profAvatar" alt="аватар" class="w-20 h-20 rounded-xl bg-bg-700" onerror="this.replaceWith(donkAvatarSvg())">
-            <div>
-              <div id="profNick" class="text-2xl font-black"></div>
-              <div id="profStatus" class="text-sm font-semibold"></div>
-              <button id="logoutBtn" class="mt-1 text-xs text-gray-400 hover:text-neon-pink underline">Выйти</button>
-            </div>
-          </div>
-          <div class="mt-4 flex justify-center">
-            <img id="profBody" alt="скин" class="image-pixelated bg-bg-700 rounded-lg" onerror="this.parentElement.appendChild(donkAvatarSvg(true))">
-            <span id="bodyFallback"></span>
-          </div>
-          <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
-            <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Профессия:</span> <span id="profJob" class="text-neon-gold">—</span></div>
-            <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Команда:</span> <span id="profTeam" class="text-neon-blue">—</span></div>
-            <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Баланс:</span> <span id="profBalance" class="text-neon-gold">—</span></div>
-            <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">П-Монеты:</span> <span id="profPoints" class="text-neon-purple">—</span></div>
-            <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Убийства:</span> <span id="profKills" class="text-neon-pink">—</span></div>
-            <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Смерти:</span> <span id="profDeaths" class="text-gray-300">—</span></div>
-          </div>
+        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-pink/40 hover:border-neon-pink transition">
+          <div class="text-3xl">🎯</div>
+          <h3 class="mt-2 font-black text-neon-pink">Миссии и награды</h3>
+          <p class="text-sm text-gray-400 mt-1">8 миссий на сервере. Выполняй в <code>/missions</code>, забирай призы в <code>/rewards</code>.</p>
         </div>
-
-        <!-- Visual customization -->
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-gold/40">
-          <h3 class="text-lg font-black text-neon-gold">Визуал в игре</h3>
-          <p class="text-xs text-gray-500 mb-3">Изменения синхронизируются с игрой через /badges, TAB и LuckPerms при наличии бэкенда. Здесь — предпросмотр и локальное сохранение (демо).</p>
-
-          <label class="block text-sm mt-3">Отображаемое имя / префикс</label>
-          <input id="visNick" type="text" maxlength="24" class="mt-1 w-full px-3 py-2 rounded-lg bg-bg-700 border border-neon-purple/50 focus:outline-none focus:ring-2 focus:ring-neon-purple">
-
-          <label class="block text-sm mt-3">Значок / бейдж (/badges)</label>
-          <div id="visBadges" class="mt-1 flex flex-wrap gap-2"></div>
-
-          <label class="block text-sm mt-3">Цвет ника / префикса</label>
-          <div id="visColors" class="mt-1 flex flex-wrap gap-2 items-center">
-            <button data-color="#8A2BE2" title="фиолетовый" class="w-8 h-8 rounded-full" style="background:#8A2BE2"></button>
-            <button data-color="#FF69B4" title="розовый" class="w-8 h-8 rounded-full" style="background:#FF69B4"></button>
-            <button data-color="#FFD700" title="жёлтый" class="w-8 h-8 rounded-full" style="background:#FFD700"></button>
-            <button data-color="#00BFFF" title="синий" class="w-8 h-8 rounded-full" style="background:#00BFFF"></button>
-            <label class="flex items-center gap-1 text-sm">HEX <input id="visColorHex" type="text" value="#8A2BE2" maxlength="7" class="w-20 px-2 py-1 rounded bg-bg-700 border border-gray-600"></label>
-          </div>
-
-          <label class="block text-sm mt-3">Косметика (опционально)</label>
-          <div class="mt-1 flex flex-wrap gap-2">
-            <label class="flex items-center gap-1 text-sm"><input type="checkbox" class="toggle-cosm accent-neon-pink"> Шапка</label>
-            <label class="flex items-center gap-1 text-sm"><input type="checkbox" class="toggle-cosm accent-neon-gold"> Плащ</label>
-            <label class="flex items-center gap-1 text-sm"><input type="checkbox" class="toggle-cosm accent-neon-blue"> Частицы</label>
-          </div>
-
-          <!-- preview -->
-          <div id="visPreview" class="mt-4 p-3 rounded-xl bg-bg-700 text-lg"></div>
-
-          <div class="mt-4 flex gap-2">
-            <button id="saveVisualBtn" class="flex-1 px-3 py-2 rounded-lg bg-neon-gold text-black font-bold hover:bg-yellow-400 transition">Сохранить визуал</button>
-            <button id="resetVisualBtn" class="px-3 py-2 rounded-lg bg-bg-700 border border-gray-600 text-sm hover:bg-bg-800 transition">Сброс</button>
-          </div>
-          <p id="visMsg" class="text-xs mt-2 hidden"></p>
+        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-blue/40 hover:border-neon-blue transition">
+          <div class="text-3xl">🎙</div>
+          <h3 class="mt-2 font-black text-neon-blue">Голосовой чат</h3>
+          <p class="text-sm text-gray-400 mt-1">Simple Voice Chat + клавиша <b>V</b>. Скачивай моды с Modrinth/CurseForge (VPN при необходимости).</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 4: UPDATES ==================== -->
-    <section id="updates" class="py-10">
-      <h2 class="text-2xl md:text-3xl font-black mb-4"><span class="neon-text-g">🚀 Обновление</span></h2>
-      <div class="grid md:grid-cols-2 gap-5">
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-purple/40">
-          <h3 class="text-xl font-black text-neon-purple">Аирдропы 🪂</h3>
-          <ul class="mt-2 space-y-1 text-gray-300 text-sm">
-            <li>• Команда <code class="text-neon-gold">/adrop</code> — запустить аирдроп</li>
-            <li>• Тиры: <b>Rampage</b>, <b>Pidoras</b>, <b>Gerkules</b></li>
-            <li>• Боссбар 5 минут до приземления</li>
-            <li>• Сундук «дымится» и светится — не пропустишь</li>
-            <li>• Спавнится на суше, в сундуке уникальные головы</li>
-          </ul>
-        </div>
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-pink/40">
-          <h3 class="text-xl font-black text-neon-pink">Меч Mogger ⚔️</h3>
-          <ul class="mt-2 space-y-1 text-gray-300 text-sm">
-            <li>• <b>+1.5 урона</b> к базовой атаке</li>
-            <li>• Держится в <b>обеих руках</b></li>
-            <li>• Получить: аирдропы тира Gerkules, ивенты</li>
-          </ul>
-        </div>
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-blue/40 md:col-span-2">
-          <h3 class="text-xl font-black text-neon-blue">Миссии 🎯</h3>
-          <p class="mt-1 text-sm text-gray-300">8 миссий на сервере. Выполняй задания и забирай награды.</p>
-          <div class="mt-2 flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full bg-neon-blue/10 border border-neon-blue/50 text-sm"><code>/missions</code></span>
-            <span class="px-3 py-1 rounded-full bg-neon-gold/10 border border-neon-gold/50 text-sm"><code>/rewards</code></span>
-          </div>
-        </div>
+    <!-- ==================== РАЗДЕЛЫ ==================== -->
+    <section class="py-8">
+      <h2 class="text-2xl md:text-3xl font-black mb-5"><span class="neon-text-g">Разделы сайта</span></h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="profile.html"  class="p-4 rounded-2xl bg-bg-800 border border-neon-purple/40 hover:border-neon-purple/90 hover:neon-border transition group">
+          <div class="text-2xl">👤</div><div class="mt-1 font-bold text-neon-purple group-hover:text-white transition">Профиль</div>
+          <div class="text-xs text-gray-500 mt-1">Вход по нику и настройка визуала</div>
+        </a>
+        <a href="updates.html"  class="p-4 rounded-2xl bg-bg-800 border border-neon-gold/40 hover:border-neon-gold/90 hover:neon-border transition group">
+          <div class="text-2xl">🚀</div><div class="mt-1 font-bold text-neon-gold group-hover:text-white transition">Обновление</div>
+          <div class="text-xs text-gray-500 mt-1">Аирдропы, головы, миссии и новинки</div>
+        </a>
+        <a href="commands.html" class="p-4 rounded-2xl bg-bg-800 border border-neon-blue/40 hover:border-neon-blue/90 hover:neon-border transition group">
+          <div class="text-2xl">⚡</div><div class="mt-1 font-bold text-neon-blue group-hover:text-white transition">Команды</div>
+          <div class="text-xs text-gray-500 mt-1">Поиск по командам и фильтры</div>
+        </a>
+        <a href="economy.html"  class="p-4 rounded-2xl bg-bg-800 border border-neon-gold/40 hover:border-neon-gold/90 hover:neon-border transition group">
+          <div class="text-2xl">💰</div><div class="mt-1 font-bold text-neon-gold group-hover:text-white transition">Экономика</div>
+          <div class="text-xs text-gray-500 mt-1">Как заработать и потратить</div>
+        </a>
+        <a href="online.html"   class="p-4 rounded-2xl bg-bg-800 border border-neon-blue/40 hover:border-neon-blue/90 hover:neon-border transition group">
+          <div class="text-2xl">👥</div><div class="mt-1 font-bold text-neon-blue group-hover:text-white transition">Кто играет</div>
+          <div class="text-xs text-gray-500 mt-1">Живой онлайн с сервера</div>
+        </a>
+        <a href="events.html"   class="p-4 rounded-2xl bg-bg-800 border border-neon-pink/40 hover:border-neon-pink/90 hover:neon-border transition group">
+          <div class="text-2xl">🎁</div><div class="mt-1 font-bold text-neon-pink group-hover:text-white transition">Ивенты</div>
+          <div class="text-xs text-gray-500 mt-1">Сокровище сервера и кастомные призы</div>
+        </a>
+        <a href="voice.html"    class="p-4 rounded-2xl bg-bg-800 border border-neon-purple/40 hover:border-neon-purple/90 hover:neon-border transition group">
+          <div class="text-2xl">🎙</div><div class="mt-1 font-bold text-neon-purple group-hover:text-white transition">Войс-чат</div>
+          <div class="text-xs text-gray-500 mt-1">Настройка Simple Voice Chat</div>
+        </a>
+        <a href="tops.html"     class="p-4 rounded-2xl bg-bg-800 border border-neon-gold/40 hover:border-neon-gold/90 hover:neon-border transition group">
+          <div class="text-2xl">🏆</div><div class="mt-1 font-bold text-neon-gold group-hover:text-white transition">Топы</div>
+          <div class="text-xs text-gray-500 mt-1">Богатейшие, по убийствам, миссиям</div>
+        </a>
       </div>
-    </section>
-
-    <!-- ==================== SECTION 5: COMMANDS ==================== -->
-    <section id="commands" class="py-10">
-      <h2 class="text-2xl md:text-3xl font-black mb-4"><span class="neon-text-b">⚡ Команды</span></h2>
-      <input id="cmdSearch" type="search" placeholder="Поиск команды (например: home, tpa, shop)…"
-             class="w-full max-w-md px-3 py-2 rounded-lg bg-bg-800 border border-neon-purple/50 focus:outline-none focus:ring-2 focus:ring-neon-purple">
-      <div id="cmdFilters" class="mt-3 flex flex-wrap gap-2"></div>
-      <div id="cmdGrid" class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-    </section>
-
-    <!-- ==================== SECTION 6: ECONOMY ==================== -->
-    <section id="economy" class="py-10">
-      <h2 class="text-2xl md:text-3xl font-black mb-4"><span class="neon-text-g">💰 Экономика и баланс</span></h2>
-      <div class="grid md:grid-cols-2 gap-5">
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-gold/40">
-          <h3 class="text-xl font-black text-neon-gold">Как заработать</h3>
-          <ul class="mt-2 space-y-1 text-gray-300 text-sm">
-            <li>• Продавай ресурсы и вещи в <code class="text-neon-gold">/shop</code></li>
-            <li>• Играй в ивенты и лови аирдропы</li>
-            <li>• Торгуй с игроками через аукцион <code class="text-neon-gold">/ah</code></li>
-            <li>• Выполняй миссии (<code>/missions</code>)</li>
-          </ul>
-        </div>
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-purple/40">
-          <h3 class="text-xl font-black text-neon-purple">Как тратить</h3>
-          <ul class="mt-2 space-y-1 text-gray-300 text-sm">
-            <li>• Покупки в <code class="text-neon-purple">/shop</code> и донатном <code class="text-neon-purple">/dshop</code> (П-Монеты)</li>
-            <li>• Переводи игрокам: <code class="text-neon-gold">/pay &lt;ник&gt; &lt;сумма&gt;</code></li>
-            <li>• Проверка баланса: <code class="text-neon-gold">/balance</code></li>
-          </ul>
-          <div class="mt-3 p-3 rounded-lg bg-red-500/10 border border-red-500/50 text-sm text-red-300">
-            ⚠ <b>Предупреждение:</b> запланирован <b>вайп</b>. Не держи все ценности в одном месте и следи за анонсами.
-          </div>
-        </div>
-      </div>
-      <div class="mt-4 p-4 rounded-2xl bg-bg-800 border border-neon-blue/40 text-sm text-gray-300">
-        <b class="text-neon-blue">Валюта:</b> обычные «Миниты» (Vault/Essentials) в обычном магазине и <b>П-Монеты</b> (PlayerPoints) — в донатном. Продажа в /dshop запрещена, а в /shop скупка идёт на 10–15% дешевле покупки.
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 7: EVENTS ==================== -->
-    <section id="events" class="py-10">
-      <h2 class="text-2xl md:text-3xl font-black mb-4"><span class="neon-text-p">🎁 Ивенты и кастомные предметы</span></h2>
-      <div class="p-5 rounded-2xl bg-gradient-to-br from-neon-purple/10 via-bg-800 to-neon-blue/10 border border-neon-purple/40">
-        <h3 class="text-xl font-black text-neon-purple">«Сокровище PidorSMP»</h3>
-        <ul class="mt-2 space-y-1 text-gray-300 text-sm">
-          <li>• Сундук на расстоянии до <b>1500 блоков</b> от спавна</li>
-          <li>• <b>5 минут</b> на поиск (боссбар-таймер)</li>
-          <li>• Лут: железо <b>6–15</b>, алмазы <b>0–2</b>, фаерболы <b>2–6</b></li>
-          <li>• Зачарованные книги: <code>Удача III</code>, <code>Эффективность V</code>, <code>Острота V</code></li>
-          <li>• <b>Редкий:</b> Незеритовый улучшитель ⬆</li>
-        </ul>
-      </div>
-      <div class="mt-4 grid sm:grid-cols-2 gap-4">
-        <div class="p-4 rounded-2xl bg-bg-800 border border-neon-pink/40 text-sm text-gray-300">🔥 <b class="text-neon-pink">Фаерболы</b> — мощный инструмент для ПвП и фарма. Выпадают из аирдропов и сокровища.</div>
-        <div class="p-4 rounded-2xl bg-bg-800 border border-neon-gold/40 text-sm text-gray-300">⚔️ <b class="text-neon-gold">Меч Mogger</b> +1.5 урона — главный трофей сервера. Держится двумя руками.</div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 8: VOICE ==================== -->
-    <section id="voice" class="py-10">
-      <h2 class="text-2xl md:text-3xl font-black mb-4"><span class="neon-text-b">🎙 Войс-чат (Simple Voice Chat)</span></h2>
-      <div class="grid md:grid-cols-3 gap-5 items-center">
-        <div class="flex justify-center">
-          <div class="w-40 h-40">
-            <svg viewBox="0 0 120 120" class="w-full h-full">
-              <g transform="translate(20,15)"><use href="#donkHead" filter="url(#donkGlow)"/></g>
-              <!-- megaphone -->
-              <path d="M88 55 l18 6 -18 10 Z" fill="#FFD700" stroke="#00BFFF" stroke-width="2"/>
-              <path d="M78 50 q16 8 16 18 q-16 8 -48 4" fill="none" stroke="#00BFFF" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="md:col-span-2">
-          <h3 class="text-lg font-black text-neon-gold">Как подключиться</h3>
-          <ol class="mt-2 space-y-1 text-gray-300 text-sm list-decimal list-inside">
-            <li>Скачай <b>Simple Voice Chat</b> новейшей версии (для Fabric нужен <b>Fabric API</b>) — с <b>Modrinth</b> или <b>CurseForge</b>.</li>
-            <li>Если сайт не открывается — включи <b>VPN</b> и скачай оттуда.</li>
-            <li>Установи моды в папку <code>mods</code> и запусти игру.</li>
-            <li>В игре нажми <b class="text-neon-gold">V</b> чтобы открыть микрофон 🎤</li>
-          </ol>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener" class="px-3 py-1 rounded-full bg-neon-purple/20 border border-neon-purple/60 text-sm hover:bg-neon-purple/40 transition">Modrinth</a>
-            <a href="https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat" target="_blank" rel="noopener" class="px-3 py-1 rounded-full bg-neon-pink/20 border border-neon-pink/60 text-sm hover:bg-neon-pink/40 transition">CurseForge</a>
-            <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener" class="px-3 py-1 rounded-full bg-neon-blue/20 border border-neon-blue/60 text-sm hover:bg-neon-blue/40 transition">Fabric API</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 9: TOPS ==================== -->
-    <section id="tops" class="py-10">
-      <h2 class="text-2xl md:text-3xl font-black mb-4"><span class="neon-text-g">🏆 Топы игроков</span></h2>
-      <p class="text-xs text-gray-500 mb-3">Показываются демо-данные. При подключении бэкенда (<code>/api/tops</code>) таблицы подтянут реальную статистику.</p>
-      <div id="topsGrid" class="grid md:grid-cols-3 gap-5"></div>
-    </section>
-
-    <!-- ==================== SECTION 10: GALLERY ==================== -->
-    <section id="gallery" class="py-10">
-      <h2 class="text-2xl md:text-3xl font-black mb-2"><span class="neon-text-b">📸 Галерея сервера</span></h2>
-      <p class="text-xs text-gray-500 mb-4">Скриншоты со спавна и с ивентов. Реальные картинки будут лежать в <code>assets/img/</code> (см. <code>onerror</code>-фоллбэк).</p>
-      <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] md:auto-rows-[200px] gap-3"></div>
+      <p id="demoNote" class="hidden text-xs text-gray-500 mt-4"></p>
     </section>
   </main>
 
@@ -399,344 +149,11 @@ tailwind.config = {
   <footer class="border-t border-neon-purple/30 bg-bg-800/60">
     <div class="max-w-6xl mx-auto px-4 py-6 text-center text-sm text-gray-400">
       <p class="font-bold"><span class="gradient-text">PidorSMP</span> — Minecraft v1.21.11</p>
-      <p class="mt-1">IP: <button data-copy-ip class="text-neon-blue hover:underline" title="Скопировать">pidorSMP.aternos.me:44087</button></p>
+      <p class="mt-1">IP: <button data-copy-ip class="text-neon-blue hover:underline">pidorSMP.aternos.me:44087</button></p>
       <p class="mt-1 text-xs text-gray-600">Хостинг: Aternos · Фан-сайт, не аффилирован с Mojang/Microsoft</p>
     </div>
   </footer>
 
-<script>
-/* ================= Utils ================= */
-const $ = (s, el=document) => el.querySelector(s);
-const $$ = (s, el=document) => [...el.querySelectorAll(s)];
-const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function donkAvatarSvg(big) {
-  const size = big ? 96 : 80;
-  const w = document.createElement('div');
-  w.className = 'inline-block';
-  w.innerHTML = `<svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="donk">
-    <circle cx="60" cy="60" r="58" fill="#120a1f" stroke="#8A2BE2" stroke-width="2"/>
-    <use href="#donkHead" filter="url(#donkGlow)"/>
-  </svg>`;
-  return w;
-}
-function renderSvgHeading(el, svgContent) { /* placeholder */ }
-
-/* ================= Toast ================= */
-let toastT;
-function showToast(msg='IP скопирован!') {
-  const t = $('#toast'); t.textContent = msg;
-  t.classList.remove('opacity-0');
-  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.add('opacity-0'), 1800);
-}
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-copy-ip]')) copyIp();
-});
-async function copyIp() {
-  try { await navigator.clipboard.writeText('pidorSMP.aternos.me:44087'); }
-  catch { /* fallback */ const ta=document.createElement('textarea'); ta.value='pidorSMP.aternos.me:44087'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-  showToast('IP скопирован!');
-}
-
-/* ================= TABS ================= */
-const sections = ['home','online','profile','updates','commands','economy','events','voice','tops','gallery'];
-function activateTab(name, scroll=false) {
-  $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-  if (scroll) {
-    const el = document.getElementById(name);
-    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
-  }
-}
-$$('.tab-btn').forEach(b => b.addEventListener('click', () => {
-  const name = b.dataset.tab;
-  activateTab(name);
-  document.getElementById(name).scrollIntoView({behavior:'smooth', block:'start'});
-  history.replaceState(null,'','#'+name);
-}));
-// highlight on scroll
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(en => { if (en.isIntersecting) activateTab(en.target.id, false); });
-}, { rootMargin:'-30% 0px -60% 0px' });
-sections.forEach(s => { const el=document.getElementById(s); if(el) obs.observe(el); });
-
-/* ================= Online ================= */
-const DEMO_PLAYERS = [
-  {name:'M0nesyXDonk', status:'подключён'},
-  {name:'Nirf676767',  status:'в игре'},
-  {name:'mfaker_',     status:'в игре'},
-  {name:'kosctya67',   status:'афк'},
-];
-// Реальный статус сервера через бесплатный Minecraft Status API (mcsrvstat.us)
-const SERVER_STATUS_URL = 'https://api.mcsrvstat.us/3/pidorSMP.aternos.me:44087';
-async function loadOnline() {
-  let players = null, demo = false, serverOnline = null, offlineMsg = '', serverMax = null;
-  try {
-    const r = await fetch(SERVER_STATUS_URL);
-    if (r.ok) {
-      const data = await r.json();
-      serverOnline = !!data.online;
-      serverMax = data.players?.max || null;
-      if (serverOnline && Array.isArray(data.players?.list) && data.players.list.length) {
-        players = data.players.list.map(p => ({ name: p.name, status: 'в игре' }));
-      } else if (serverOnline) {
-        players = []; // сервер онлайн, но никого нет
-      } else {
-        offlineMsg = 'Сервер сейчас оффлайн (Aternos), показаны демо-данные';
-      }
-    }
-  } catch (e) { /* нет сети/CORS */ offlineMsg = 'Не удалось получить статус, показаны демо-данные'; }
-  if (!players) { players = DEMO_PLAYERS; demo = true; }
-  const grid = $('#onlineGrid');
-  const count = (players.length || 0);
-  $('#onlineBadge').textContent = `Сейчас онлайн: ${count}`;
-  $('#onlineCountHero').textContent = count;
-  const serverState = serverOnline === true ? 'ok' : (serverOnline === false ? 'off' : 'unknown');
-  $('#demoNote').textContent = (demo || offlineMsg)
-    ? ('⚠ ' + (offlineMsg || 'Демо-режим: показаны мок-данные. Реальные игроки при подключении /api/online.'))
-    : `✓ Сервер онлайн${serverMax ? ' · макс. ' + serverMax : ''} · данные реальные`;
-  $('#demoNote').classList.toggle('hidden', !(demo || offlineMsg));
-  if (!count) {
-    grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-bg-800 border border-neon-blue/40 text-center text-gray-300">
-      🫤 Сейчас никого нет на сервере, заходи первым! <br><span class="text-xs text-gray-500">${demo?'(демо-данные)':''}</span></div>`;
-    return;
-  }
-  grid.innerHTML = players.map(p => `
-    <div class="p-4 rounded-2xl bg-bg-800 border border-neon-purple/30 hover:border-neon-blue/60 transition group">
-      <div class="flex items-center gap-3">
-        <img src="https://mc-heads.net/avatar/${encodeURIComponent(p.name)}/64" alt="${esc(p.name)}"
-             class="w-12 h-12 rounded-lg bg-bg-700" loading="lazy"
-             onerror="this.replaceWith(donkAvatarSvg())">
-        <div class="min-w-0">
-          <div class="font-bold truncate text-neon-blue">${esc(p.name)}</div>
-          <div class="text-xs text-gray-400"><span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse mr-1"></span>${esc(p.status||'в игре')}</div>
-        </div>
-      </div>
-      <div class="mt-3 opacity-0 group-hover:opacity-100 transition text-sm">
-        <button class="js-avatar text-xs text-gray-400 hover:text-neon-gold">🖼 аватар</button>
-      </div>
-    </div>`).join('');
-  $$('.js-avatar', grid).forEach(b => b.addEventListener('click', () => {
-    const card = b.closest('div'); const name = card.querySelector('.font-bold').textContent;
-    copyText(`https://mc-heads.net/avatar/${name}/128`); showToast('Ссылка на аватар скопирована');
-  }));
-}
-function copyText(t){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); }
-
-/* ================= Tops ================= */
-const TOPS = [
-  { title:'💰 Богатейшие', icon:'💰', color:'gold', data:[
-      {name:'M0nesyXDonk', val:'12 340 Минитов'},
-      {name:'Nirf676767',  val:'8 950 Минитов'},
-      {name:'mfaker_',     val:'7 620 Минитов'},
-      {name:'kosctya67',   val:'4 100 Минитов'}]},
-  { title:'⚔️ По убийствам', icon:'⚔️', color:'pink', data:[
-      {name:'mfaker_',     val:'47 убийств'},
-      {name:'M0nesyXDonk', val:'39 убийств'},
-      {name:'kosctya67',   val:'25 убийств'},
-      {name:'Nirf676767',  val:'18 убийств'}]},
-  { title:'🎯 По миссиям', icon:'🎯', color:'blue', data:[
-      {name:'Nirf676767',  val:'7/8 миссий'},
-      {name:'M0nesyXDonk', val:'5/8 миссий'},
-      {name:'mfaker_',     val:'4/8 миссий'},
-      {name:'kosctya67',   val:'2/8 миссий'}]},
-];
-function renderTops() {
-  $('#topsGrid').innerHTML = TOPS.map(t => {
-    const color = t.color==='gold' ? 'text-neon-gold' : t.color==='pink' ? 'text-neon-pink' : 'text-neon-blue';
-    const rows = t.data.map((p,i) => `
-      <div class="flex items-center gap-3 py-1.5 px-2 rounded-lg ${i===0?'bg-neon-purple/15 border border-neon-purple/40':''}">
-        <span class="w-6 text-center font-black ${i===0?'text-neon-purple':i<3?'text-neon-gold':'text-gray-500'}">${i+1}</span>
-        <img src="https://mc-heads.net/avatar/${encodeURIComponent(p.name)}/32" alt="" class="w-7 h-7 rounded bg-bg-700" loading="lazy" onerror="this.parentElement.insertBefore(donkAvatarSvg(), this.nextSibling); this.remove()">
-        <span class="flex-1 truncate font-semibold">${esc(p.name)}</span>
-        <span class="text-xs ${color} whitespace-nowrap">${esc(p.val)}</span>
-      </div>`).join('');
-    return `<div class="p-4 rounded-2xl bg-bg-800 border border-neon-purple/30">
-      <h3 class="font-black mb-2 ${color}">${t.icon} ${esc(t.title)}</h3>
-      <div class="space-y-1">${rows}</div>
-    </div>`;
-  }).join('');
-}
-
-/* ================= Gallery ================= */
-const GALLERY_SLOTS = [
-  {src:'assets/img/spawn.png',  label:'Спавн', span:'row-span-2'},
-  {src:'assets/img/adrop.png',  label:'Аирдроп', span:''},
-  {src:'assets/img/mogger.png', label:'Меч Mogger', span:''},
-  {src:'assets/img/event.png',  label:'Сокровище', span:''},
-  {src:'assets/img/voice.png',  label:'Войс-чат', span:''},
-  {src:'assets/img/fireballs.png', label:'Фаерболы', span:''},
-  {src:'assets/img/top.png',    label:'Топы', span:'row-span-2'},
-];
-function renderGallery() {
-  $('#galleryGrid').innerHTML = GALLERY_SLOTS.map(g => `
-    <figure class="relative overflow-hidden rounded-xl bg-bg-800 border border-neon-blue/30 ${g.span}">
-      <img src="${esc(g.src)}" alt="${esc(g.label)}" loading="lazy"
-           class="absolute inset-0 w-full h-full object-cover"
-           onerror="this.outerHTML='<div class=&quot;absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neon-purple/20 to-bg-700&quot;><span class=&quot;text-sm text-neon-blue px-2 text-center&quot;>${esc(g.label)}<br><span class=&quot;text-[10px] text-gray-500&quot;>добавь скрин сюда</span></span></div>';">
-      <figcaption class="absolute bottom-0 inset-x-0 p-2 text-xs font-bold bg-bg-900/70 backdrop-blur">${esc(g.label)}</figcaption>
-    </figure>`).join('');
-}
-
-/* ================= Commands ================= */
-const COMMANDS = [
-  {c:'/ah', cat:'Торговля', desc:'Аукционный дом — покупка/продажа с игроками'},
-  {c:'/shop', cat:'Магазины', desc:'Обычный магазин (Миниты, есть продажа)'},
-  {c:'/dshop', cat:'Магазины', desc:'Донатный магазин (П-Монеты, без продажи)'},
-  {c:'/balance', cat:'Экономика', desc:'Баланс Минитов'},
-  {c:'/pay <ник> <сумма>', cat:'Экономика', desc:'Перевести Миниты игроку'},
-  {c:'/missions', cat:'Задания', desc:'Список миссий'},
-  {c:'/rewards', cat:'Задания', desc:'Получить награды за миссии'},
-  {c:'/badges', cat:'Косметика', desc:'Меню значков (префикс в LuckPerms)'},
-  {c:'/badge give <ник> <id>', cat:'Админ', desc:'Выдать значок (только для операторов)'},
-  {c:'/sethome', cat:'Дом', desc:'Установить точку дома'},
-  {c:'/home', cat:'Дом', desc:'Телепорт домой'},
-  {c:'/delhome', cat:'Дом', desc:'Удалить точку дома'},
-  {c:'/tpa <ник>', cat:'Телепорт', desc:'Отправить запрос на телепорт к игроку'},
-  {c:'/tpahere <ник>', cat:'Телепорт', desc:'Попросить игрока телепортироваться к тебе'},
-  {c:'/adrop', cat:'Ивенты', desc:'Запустить аирдроп'},
-];
-const CATS = [...new Set(COMMANDS.map(x=>x.cat))];
-function renderCmd() {
-  const q = ($('#cmdSearch').value||'').trim().toLowerCase();
-  const sel = document.querySelector('[data-fil].active')?.dataset.fil || 'Все';
-  const list = COMMANDS.filter(x => (sel==='Все'||x.cat===sel) && (!q || (x.c+' '+x.desc).toLowerCase().includes(q)));
-  $('#cmdGrid').innerHTML = list.length ? list.map(x => `
-    <div class="p-3 rounded-xl bg-bg-800 border border-neon-blue/30 text-sm">
-      <code class="text-neon-gold font-bold">${esc(x.c)}</code>
-      <div class="text-gray-400 mt-1">${esc(x.desc)}</div>
-      <span class="mt-1 inline-block text-[10px] px-2 py-0.5 rounded-full bg-neon-purple/15 border border-neon-purple/40 text-neon-purple">${esc(x.cat)}</span>
-    </div>`).join('') : '<div class="col-span-full text-gray-500 text-sm">Ничего не найдено.</div>';
-}
-$('#cmdSearch').addEventListener('input', renderCmd);
-$('#cmdFilters').innerHTML = ['Все',...CATS].map(c => `<button data-fil="${esc(c)}" class="px-3 py-1 rounded-full bg-bg-800 border border-neon-purple/40 text-sm transition ${c==='Все'?'active bg-neon-purple/25 border-neon-purple':''}">${esc(c)}</button>`).join('');
-$('#cmdFilters').addEventListener('click', e => {
-  const b = e.target.closest('[data-fil]'); if(!b) return;
-  $$('#cmdFilters [data-fil]').forEach(x=>x.classList.remove('active','bg-neon-purple/25','border-neon-purple'));
-  b.classList.add('active','bg-neon-purple/25','border-neon-purple');
-  renderCmd();
-});
-renderCmd();
-
-/* ================= Profile / Login ================= */
-const NICK_RE = /^[A-Za-z0-9_]{3,16}$/;
-// ники, которые «играли на сервере» (демо)
-const PLAYED = new Set(['M0nesyXDonk','Nirf676767','mfaker_','kosctya67','Notch','Steve','Alex','Gerkules','Pidoras','Rampage']);
-const LS = { get:(k,d)=>{try{const v=localStorage.getItem('psmp_'+k); return v==null?d:JSON.parse(v);}catch(e){return d;}},
-             set:(k,v)=>{try{localStorage.setItem('psmp_'+k, JSON.stringify(v));}catch(e){}} };
-
-const BADGES = ['Rampage','Pidoras','Gerkules','Mission','Opening','Beta','Donor'];
-$('#visBadges').innerHTML = BADGES.map(b => `<button data-badge="${esc(b)}" class="px-2.5 py-1 rounded-full bg-bg-700 border border-neon-pink/40 text-sm transition">${esc(b)}</button>`).join('');
-
-let currentNick = null;
-let vis = { nick:'', badge:'', color:'#8A2BE2' };
-
-function setMsg(txt, ok) {
-  const m = $('#loginMsg');
-  m.textContent = txt;
-  m.className = 'text-sm mt-2 ' + (ok ? 'text-green-400' : 'text-red-400');
-  m.classList.remove('hidden');
-}
-function visPreviewHtml() {
-  const nick = vis.nick || currentNick || 'Игрок';
-  const badge = vis.badge ? `[${vis.badge}] ` : '';
-  const name = badge + nick;
-  return `<span class="inline-block px-3 py-2 rounded-lg bg-bg-700 border" style="color:${vis.color}; border-color:${vis.color}33; box-shadow:0 0 12px ${vis.color}44">${esc(name)}</span>`;
-}
-function renderPreview() { $('#visPreview').innerHTML = visPreviewHtml(); }
-
-$('#visBadges').addEventListener('click', e => {
-  const b = e.target.closest('[data-badge]'); if(!b) return;
-  vis.badge = vis.badge === b.dataset.badge ? '' : b.dataset.badge;
-  $$('#visBadges [data-badge]').forEach(x=>x.classList.toggle('bg-neon-pink/30', x.dataset.badge===vis.badge));
-  renderPreview();
-});
-function pickColor(hex) {
-  vis.color = hex;
-  $$('#visColors [data-color]').forEach(x=>x.classList.toggle('ring-2', ringColor(x.dataset.color)===hex));
-  $('#visColorHex').value = hex;
-  renderPreview();
-}
-function ringColor(c){ return c; }
-$$('#visColors [data-color]').forEach(b => b.addEventListener('click', ()=>pickColor(b.dataset.color)));
-$('#visColorHex').addEventListener('input', e => {
-  if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) pickColor(e.target.value.toUpperCase());
-});
-$('#visNick').addEventListener('input', e => { vis.nick = e.target.value.trim(); renderPreview(); });
-
-/* --- login flow --- */
-async function login() {
-  const nick = $('#nickInput').value.trim();
-  setMsg('', true);
-  if (!NICK_RE.test(nick)) {
-    setMsg('Ник должен быть 3–16 символов: латиница, цифры или _', false); return;
-  }
-  setMsg('Проверяем ник на Mojang…', true);
-  try {
-    const r = await fetch(`https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(nick)}`);
-    if (r.status === 204 || !r.ok) { setMsg('Такой ник не найден (нет аккаунта в Mojang).', false); return; }
-    const data = await r.json();
-    if (!data || !data.name) { setMsg('Такой ник не найден.', false); return; }
-  } catch (e) {
-    // сеть недоступна — пропускаем Mojang-проверку в демо
-    // (иначе нельзя войти офлайн)
-  }
-  // «играл ли на сервере»
-  const played = PLAYED.has(nick) || LS.get('played',[]).includes(nick);
-  if (!played) { setMsg('Этот игрок ещё не заходил на PidorSMP.', false); return; }
-  openProfile(nick);
-}
-$('#loginBtn').addEventListener('click', login);
-$('#nickInput').addEventListener('keydown', e => { if (e.key==='Enter') login(); });
-
-function openProfile(nick) {
-  currentNick = nick;
-  vis = LS.get('vis_'+nick, { nick:'', badge:'', color:'#8A2BE2' });
-  const stats = { job:'Шахтёр', team:'—', balance: Math.floor(Math.random()*5000)+500, points: Math.floor(Math.random()*150), kills: Math.floor(Math.random()*80), deaths: Math.floor(Math.random()*60) };
-  $('#loginWrap').classList.add('hidden');
-  $('#profileCard').classList.remove('hidden');
-  $('#profNick').textContent = nick;
-  $('#profStatus').textContent = 'Статус: ' + (['M0nesyXDonk','Nirf676767','mfaker_','kosctya67'].includes(nick) ? '🟢 Онлайн' : '⚫ Офлайн');
-  $('#profStatus').classList.add(...(['M0nesyXDonk','Nirf676767','mfaker_','kosctya67'].includes(nick) ? ['text-green-400'] : ['text-gray-400']));
-  $('#profAvatar').src = `https://mc-heads.net/avatar/${nick}/128`;
-  $('#profBody').src = `https://mc-heads.net/body/${nick}/right`;
-  $('#profJob').textContent = stats.job;
-  $('#profTeam').textContent = stats.team;
-  $('#profBalance').textContent = stats.balance + ' Минитов';
-  $('#profPoints').textContent = stats.points + ' П-Монет';
-  $('#profKills').textContent = stats.kills;
-  $('#profDeaths').textContent = stats.deaths;
-  $('#visNick').value = vis.nick;
-  $('#visColorHex').value = vis.color;
-  $$('#visBadges [data-badge]').forEach(x=>x.classList.toggle('bg-neon-pink/30', x.dataset.badge===vis.badge));
-  $$('#visColors [data-color]').forEach(x=>x.classList.toggle('ring-2', x.dataset.color===vis.color));
-  renderPreview();
-  // профессиональная синхронизация (опционально)
-  try { fetch('/api/profile/'+encodeURIComponent(nick), {method:'HEAD'}).catch(()=>{}); } catch(e){}
-}
-function logout() { currentNick=null; $('#profileCard').classList.add('hidden'); $('#loginWrap').classList.remove('hidden'); $('#nickInput').value=''; setMsg('',true); }
-$('#logoutBtn').addEventListener('click', logout);
-$('#saveVisualBtn').addEventListener('click', () => {
-  if (!currentNick) return;
-  LS.set('vis_'+currentNick, vis);
-  const msg = $('#visMsg');
-  msg.textContent = 'Визуал сохранён локально (демо). При наличии бэкенда уйдёт POST /api/profile/'+currentNick;
-  msg.classList.remove('hidden');
-  try { fetch('/api/profile/'+encodeURIComponent(currentNick), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(vis)}).catch(()=>{}); } catch(e){}
-});
-$('#resetVisualBtn').addEventListener('click', () => {
-  vis = { nick:'', badge:'', color:'#8A2BE2' };
-  $('#visNick').value=''; $('#visColorHex').value='#8A2BE2';
-  $$('#visBadges [data-badge]').forEach(x=>x.classList.remove('bg-neon-pink/30'));
-  $$('#visColors [data-color]').forEach(x=>x.classList.toggle('ring-2', x.dataset.color==='#8A2BE2'));
-  renderPreview();
-});
-
-/* ================= Init ================= */
-loadOnline();
-renderTops();
-renderGallery();
-const hash = location.hash.replace('#','');
-if (sections.includes(hash)) activateTab(hash);
-</script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>

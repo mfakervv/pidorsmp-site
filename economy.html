@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Экономика | PidorSMP</title>
+<meta name="description" content="Экономика сервера PidorSMP: валюта, магазины /shop и /dshop, /pay, /balance, предупреждение о вайпе.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { neon: { purple:'#8A2BE2', pink:'#FF69B4', gold:'#FFD700', blue:'#00BFFF' }, bg: { 900:'#0a0612', 800:'#120a1f', 700:'#1a1030' } },
+  }},
+};
+</script>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body data-page="economy" class="bg-bg-900 text-gray-100 min-h-screen bg-grid">
+  <header class="sticky top-0 z-50 bg-bg-900/90 backdrop-blur border-b border-neon-purple/30">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-3 font-extrabold tracking-wide" style="min-width:0">
+          <span class="w-9 h-9 shrink-0" data-donk="36"></span>
+          <span class="text-xl truncate"><span class="gradient-text">PidorSMP</span><span class="hidden sm:inline text-xs text-neon-blue align-middle ml-2">v1.21.11</span></span>
+        </a>
+        <button data-copy-ip class="text-xs md:text-sm px-3 py-2 rounded-lg bg-neon-purple/20 border border-neon-purple/60 hover:bg-neon-purple/40 transition font-semibold shrink-0" title="Скопировать IP"><span class="sm:hidden">IP</span><span class="hidden sm:inline">pidorSMP.aternos.me:44087</span></button>
+      </div>
+      <nav class="flex gap-1 overflow-x-auto scrollbar-thin pb-2 -mx-1 px-1">
+        <a data-nav="home"     href="index.html"    class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🏠 Главная</a>
+        <a data-nav="online"   href="online.html"   class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">👥 Кто играет</a>
+        <a data-nav="profile"  href="profile.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">👤 Профиль</a>
+        <a data-nav="updates"  href="updates.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🚀 Обновление</a>
+        <a data-nav="commands" href="commands.html" class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">⚡ Команды</a>
+        <a data-nav="economy"  href="economy.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">💰 Экономика</a>
+        <a data-nav="events"   href="events.html"   class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🎁 Ивенты</a>
+        <a data-nav="voice"    href="voice.html"    class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🎙 Войс-чат</a>
+        <a data-nav="tops"     href="tops.html"     class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🏆 Топы</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 top-20 z-[100] px-4 py-2 rounded-xl bg-bg-700 border border-neon-gold/70 text-neon-gold font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">IP скопирован!</div>
+
+  <main class="max-w-6xl mx-auto px-4 pb-16">
+    <h1 class="text-2xl md:text-3xl font-black mt-6 mb-4"><span class="neon-text-g">💰 Экономика и баланс</span></h1>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="p-5 rounded-2xl bg-bg-800 border border-neon-gold/40">
+        <h2 class="text-xl font-black text-neon-gold">Как заработать</h2>
+        <ul class="mt-2 space-y-1 text-gray-300 text-sm">
+          <li>• Продавай ресурсы и вещи в <code class="text-neon-gold">/shop</code></li>
+          <li>• Играй в ивенты и лови аирдропы</li>
+          <li>• Торгуй с игроками через аукцион <code class="text-neon-gold">/ah</code></li>
+          <li>• Выполняй миссии (<code>/missions</code>)</li>
+        </ul>
+      </div>
+      <div class="p-5 rounded-2xl bg-bg-800 border border-neon-purple/40">
+        <h2 class="text-xl font-black text-neon-purple">Как тратить</h2>
+        <ul class="mt-2 space-y-1 text-gray-300 text-sm">
+          <li>• Покупки в <code class="text-neon-purple">/shop</code> и донатном <code class="text-neon-purple">/dshop</code> (П-Монеты)</li>
+          <li>• Переводи игрокам: <code class="text-neon-gold">/pay &lt;ник&gt; &lt;сумма&gt;</code></li>
+          <li>• Проверка баланса: <code class="text-neon-gold">/balance</code></li>
+        </ul>
+        <div class="mt-3 p-3 rounded-lg bg-red-500/10 border border-red-500/50 text-sm text-red-300">
+          ⚠ <b>Предупреждение:</b> запланирован <b>вайп</b>. Не держи все ценности в одном месте и следи за анонсами.
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 p-4 rounded-2xl bg-bg-800 border border-neon-blue/40 text-sm text-gray-300">
+      <b class="text-neon-blue">Валюта:</b> обычные «Миниты» (Vault/Essentials) в обычном магазине и <b>П-Монеты</b> (PlayerPoints) — в донатном. Продажа в /dshop запрещена, а в /shop скупка идёт на 10–15% дешевле покупки.
+    </div>
+  </main>
+
+  <footer class="border-t border-neon-purple/30 bg-bg-800/60">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-center text-sm text-gray-400">
+      <p class="font-bold"><span class="gradient-text">PidorSMP</span> — Minecraft v1.21.11</p>
+      <p class="mt-1">IP: <button data-copy-ip class="text-neon-blue hover:underline">pidorSMP.aternos.me:44087</button></p>
+      <p class="mt-1 text-xs text-gray-600">Хостинг: Aternos · Фан-сайт, не аффилирован с Mojang/Microsoft</p>
+    </div>
+  </footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

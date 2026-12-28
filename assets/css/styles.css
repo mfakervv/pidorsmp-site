@@ -1,0 +1,32 @@
+/* ===== PidorSMP — общие стили (Tailwind CDN дополняет) ===== */
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; }
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0,191,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,191,255,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.neon-border { box-shadow: 0 0 12px rgba(138,43,226,.55), inset 0 0 12px rgba(0,191,255,.18); }
+.neon-text-p { text-shadow: 0 0 6px rgba(138,43,226,.9), 0 0 18px rgba(138,43,226,.5); }
+.neon-text-b { text-shadow: 0 0 6px rgba(0,191,255,.9), 0 0 18px rgba(0,191,255,.5); }
+.neon-text-g { text-shadow: 0 0 6px rgba(255,215,0,.9), 0 0 18px rgba(255,215,0,.4); }
+.gradient-text {
+  background: linear-gradient(90deg,#8A2BE2,#FF69B4,#FFD700,#00BFFF);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.nav-link { transition: all .2s; }
+.nav-link.active, .nav-link:hover {
+  background: rgba(138,43,226,.25);
+  border-color: rgba(138,43,226,.9);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(138,43,226,.5);
+}
+.scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(138,43,226,.6); border-radius: 999px; }
+@keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-12px);} }
+.animate-float { animation: float 4s ease-in-out infinite; }
+@keyframes pulseGlow { 0%,100%{ opacity:.72;} 50%{ opacity:1;} }
+.animate-pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spinSlow 22s linear infinite; }
