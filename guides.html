@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гайды | PidorSMP</title>
+<meta name="description" content="Гайды PidorSMP: команды сервера, правила, руководство для новичков, FAQ.">
+<script>
+(function(){ var s=localStorage.getItem('psmp_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); document.documentElement.dataset.theme=s; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body data-page="guides">
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-avatar"><img src="assets/img/donk.jpg" alt="donk" data-donk-img></span>
+          <span class="brand-logo"><span class="accent">Pidor</span>SMP<small>v1.21.11</small></span>
+        </a>
+        <div class="header-actions">
+          <button class="btn btn-sm" data-copy-ip title="Скопировать IP"><span class="hide-sm">pidorSMP.aternos.me:44087</span><span class="hide-lg">IP</span></button>
+          <button class="btn icon-btn" id="themeBtn" title="Сменить тему">🌙</button>
+        </div>
+      </div>
+      <nav class="nav">
+        <a data-nav="home"    href="index.html">Главная</a>
+        <a data-nav="start"   href="start.html">Начать играть</a>
+        <a data-nav="guides"  href="guides.html">Гайды</a>
+        <a data-nav="events"  href="events.html">Ивенты</a>
+        <a data-nav="economy" href="economy.html">Экономика</a>
+        <a data-nav="profile" href="profile.html">Профиль</a>
+        <a data-nav="tops"    href="tops.html">Топы</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="toast" id="toast">IP скопирован!</div>
+
+  <main class="container">
+    <h1 class="page-title">Гайды</h1>
+    <p class="lead">Всё в одном месте: команды, правила, руководство новичка и ответы на вопросы.</p>
+
+    <!-- Tabs -->
+    <div class="filters" id="guideTabs">
+      <button data-tab-btn="commands" class="filter active">⚡ Команды</button>
+      <button data-tab-btn="rules" class="filter">📜 Правила</button>
+      <button data-tab-btn="newbie" class="filter">🌱 Новичку</button>
+      <button data-tab-btn="faq" class="filter">❓ FAQ</button>
+    </div>
+
+    <!-- ============ TAB: COMMANDS ============ -->
+    <section data-tab-pane="commands">
+      <input id="cmdSearch" class="input" type="search" placeholder="Поиск: home, tpa, shop…" style="max-width:420px">
+      <div class="filters" id="cmdFilters"></div>
+      <div class="grid grid-3" id="cmdGrid"></div>
+    </section>
+
+    <!-- ============ TAB: RULES ============ -->
+    <section data-tab-pane="rules" class="hidden">
+      <div class="card">
+        <h2>📜 Правила сервера</h2>
+        <ul class="features">
+          <li><span class="bullet">›</span><span><b>Без читов и эксплойтов.</b> Клиенты с читами — бан. Играем честно.</span></li>
+          <li><span class="bullet">›</span><span><b>Не гриферить.</b> Чужая база и чужие вещи неприкосновенны.</span></li>
+          <li><span class="bullet">›</span><span><b>Никакого токсичного чата и оскорблений.</b> Войс и текстовый чат — для общения, не для ссор.</span></li>
+          <li><span class="bullet">›</span><span><b>Не мешать аирдропам и ивентам.</b> Не воровать лут у других игроков, не портить ивенты.</span></li>
+          <li><span class="bullet">›</span><span><b>Уважай модерацию.</b> Решения модеров не оспариваются в чате — пиши администрации.</span></li>
+          <li><span class="bullet">›</span><span><b>Без спама и рекламы.</b> Ссылки и приглашения только с разрешения админа.</span></li>
+        </ul>
+      </div>
+      <div class="notice notice-warn" style="margin-top:16px">Наказания: предупреждение → мут/кик → временный бан → перманент. Ревнуй себя.</div>
+    </section>
+
+    <!-- ============ TAB: NEWBIE ============ -->
+    <section data-tab-pane="newbie" class="hidden">
+      <div class="card">
+        <h2>🌱 Руководство новичка</h2>
+        <ol style="display:grid;gap:12px;margin:6px 0 0;padding-left:22px;font-size:14.5px">
+          <li><b>Зайди на сервер.</b> Скопируй IP: <button data-copy-ip style="background:none;border:none;color:var(--accent-text);font:inherit;font-weight:700;cursor:pointer">pidorSMP.aternos.me:44087</button>, вставь в Minecraft 1.21.11.</li>
+          <li><b>Установи /sethome</b> — чтобы не потерять точку возрождения.</li>
+          <li><b>Загляни в /shop</b> — купи простую кирку и меч, чтобы быстрее начать.</li>
+          <li><b>Сделай /missions</b> — первые миссии прокачивают и дают награды (/rewards).</li>
+          <li><b>Настрой войс-чат</b> — подробнее на странице <a href="start.html">Начать играть</a>, чтобы общаться голосом (клавиша V).</li>
+          <li><b>Получи значок</b> «Открытие сервера» — он выдаётся автоматически, посмотри в /badges.</li>
+          <li><b>Вступай в MAX-группу</b> — анонсы аирдропов и новостей: <a href="https://max.ru/join/DN27h6RYePJF9bYaRpKdtENzoHv5yMEeMvJWUiX7-DM" target="_blank" rel="noopener">подпишись →</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TAB: FAQ ============ -->
+    <section data-tab-pane="faq" class="hidden">
+      <div class="grid grid-2">
+        <div class="card"><h2>Сервер не заходит?</h2><p style="margin:0;color:var(--muted);font-size:14px">Aternos держит сервер на паузе — если он оффлайн или в очереди, просто подожди пару минут и попробуй снова. Проверить статус можно на <a href="start.html">странице «Начать играть»</a>.</p></div>
+        <div class="card"><h2>Не слышно войс-чат?</h2><p style="margin:0;color:var(--muted);font-size:14px">Убедись, что поставил Simple Voice Chat (и Fabric API для Fabric), затем нажми <b>V</b>. Подробнее — в <a href="start.html">инструкции</a>.</p></div>
+        <div class="card"><h2>Как получить значок?</h2><p style="margin:0;color:var(--muted);font-size:14px">Значки даются за достижения: заход в 2026/2027, донат, бета, убийства. Смотри описание всех значков на странице <a href="profile.html">Профиль</a> и открывай меню через <code>/badges</code>.</p></div>
+        <div class="card"><h2>Что за вайп? Когда?</h2><p style="margin:0;color:var(--muted);font-size:14px">Вайп запланирован — точную дату объявим в игре и в MAX-группе. Не храни все ценности в одном месте.</p></div>
+        <div class="card"><h2>Можно ли гриферить?</h2><p style="margin:0;color:var(--muted);font-size:14px">Нет. За гриферство — наказание вплоть до бана. Правила — читай в этом гайде на вкладке «Правила».</p></div>
+        <div class="card"><h2>Где следить за аирдропами?</h2><p style="margin:0;color:var(--muted);font-size:14px">Аирдропы запускаются командой <code>/adrop</code>, о крупных событиях объявляем в чате и в MAX-группе.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="copy"><b>PidorSMP</b> — Minecraft v1.21.11 · IP: <button data-copy-ip style="background:none;border:none;color:var(--accent-text);font:inherit;cursor:pointer">pidorSMP.aternos.me:44087</button></div>
+      <div class="copy">Хостинг: Aternos. Нужен голосовой чат? <a href="start.html">Узнай, как настроить</a></div>
+      <div class="copy">Подпишись на <a href="https://max.ru/join/DN27h6RYePJF9bYaRpKdtENzoHv5yMEeMvJWUiX7-DM" target="_blank" rel="noopener">MAX-группу сервера →</a></div>
+      <div class="footer-attr">Фото маскота: Wikimedia Commons (Даниил «donk» Крышковец), CC BY-SA. Фан-сайт, не аффилирован с Mojang/Microsoft.</div>
+    </div>
+  </footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

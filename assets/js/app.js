@@ -224,6 +224,26 @@ function initCommands() {
   renderCmd();
 }
 
+/* ---------- табы гайдов (Команды/Правила/Новичку/FAQ) ---------- */
+function initGuideTabs() {
+  const tabs = $('#guideTabs'); if (!tabs) return;
+  const btns = $$('[data-tab-btn]', tabs);
+  const panes = $$('[data-tab-pane]');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const name = b.dataset.tabBtn;
+    panes.forEach(p => p.classList.toggle('hidden', p.dataset.tabPane !== name));
+    // панель стала видимой — раскрываем элементы reveal внутри неё
+    panes.forEach(p => {
+      if (p.dataset.tabPane === name && !p.classList.contains('hidden')) {
+        $$('.reveal', p).forEach(el => el.classList.add('is-in'));
+      }
+    });
+    if (name === 'commands') renderCmd();
+  }));
+}
+
 /* ---------- бейджи (из achievements.sk) ---------- */
 const BADGES = [
   { id:'opening',   name:'Открытие сервера', sym:'❄', desc:'Ты был при открытии сервера в 2026', item:'снежок' },
@@ -380,5 +400,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTops();
   initCommands();
   initProfile();
+  initGuideTabs();
   initReveal();
 });
