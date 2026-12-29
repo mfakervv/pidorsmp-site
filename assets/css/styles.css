@@ -104,6 +104,15 @@ code {
 .header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 62px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
 .brand:hover { text-decoration: none; }
+.brand-avatar {
+  width: 34px; height: 34px; flex-shrink: 0;
+  border: 2px solid var(--border-dark);
+  background: var(--surface-inset);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.3);
+}
+.brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .brand-logo {
   font-family: var(--mc-font);
   font-size: 15px;
