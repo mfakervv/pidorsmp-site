@@ -351,6 +351,28 @@ function initProfile() {
   fillBadgesInfo();
 }
 
+/* ---------- плавное появление (снизу-вверх) ---------- */
+function initReveal() {
+  const pick = 'main .card, main .tile, main .player, main .stat-card, main .cmd-card, ' +
+               'main .top-row, main .filters, main .chip, main .hero h1, main .hero .sub, ' +
+               'main .hero-actions, main .hero-img, main .page-title, main .lead, main .input';
+  const els = [...document.querySelectorAll(pick)];
+  els.forEach((el, i) => {
+    el.classList.add('reveal');
+    const d = Math.min(i * 70, 900);
+    el.style.setProperty('--d', d + 'ms');
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(el => io.observe(el));
+}
+
 /* ---------- init ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   bindDonkFallbacks(document);
@@ -358,4 +380,5 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTops();
   initCommands();
   initProfile();
+  initReveal();
 });
