@@ -105,6 +105,7 @@ async function loadOnline() {
     }
   } catch (e) { offlineMsg = 'Не удалось получить статус — показаны демо-данные'; }
   if (!players) { players = DEMO_PLAYERS; demo = true; }
+  if (serverOnline !== null) recordStatusPoint(serverOnline);
 
   const count = players.length;
   const hero = $('#onlineCountHero');
@@ -333,7 +334,112 @@ function renderSkins() {
       </div>
       <div class="player-name" style="margin-top:8px">${esc(p)}</div>
     </div>`).join('');
-}const BADGES = [
+}
+
+/* ---------- статус сервера: часы онлайн + график активности ---------- */
+function seedStatusHistory() {
+  const days = ['2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29'];
+  const mins = [320, 245, 410, 155, 490, 380, 265];
+  const hist = {};
+  days.forEach((d,i) => { hist[d] = mins[i]; });
+  LS.set('statusHist', hist);
+  return hist;
+}
+function recordStatusPoint(online) {
+  const now = new Date();
+  const key = now.toISOString().slice(0,10);
+  let hist = LS.get('statusHist', null) || seedStatusHistory();
+  if (!hist[key]) hist[key] = 0;
+  if (online) hist[key] = Math.min(24*60, (hist[key]||0) + 30);
+  LS.set('statusHist', hist);
+}
+function renderServerStatus() {
+  const wrap = $('#statusChart'); if (!wrap) return;
+  const hist = LS.get('statusHist', null) || seedStatusHistory();
+  const days = Object.keys(hist).sort().slice(-7);
+  const todayKey = new Date().toISOString().slice(0,10);
+  const hoursToday = hist[todayKey] || 0;
+  const tEl = $('#uptimeToday');
+  if (tEl) tEl.textContent = Math.floor(hoursToday/60) + ' ч ' + (hoursToday%60) + ' мин';
+  const max = Math.max(60, ...days.map(d => hist[d] || 0));
+  wrap.innerHTML = '<div class="chart">' + days.map(d => {
+    const mins = hist[d] || 0;
+    const h = Math.max(4, (mins / max) * 100);
+    return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1">
+      <div class="chart-bar" style="height:${h}%"><span class="chart-val">${mins ? Math.round(mins/60)+'ч' : ''}</span></div>
+      <span class="chart-day">${esc(d.slice(5).replace('-','.'))}</span>
+    </div>`;
+  }).join('') + '</div>';
+  const n = $('#statusNote');
+  if (n) n.textContent = 'Первые данные — демо. После публикации статистика начнёт накапливаться от реальных проверок сервера (примерно каждые 30 минут).';
+}
+
+/* ---------- анонсы аирдропов ---------- */
+const DROP_ANNOUNCE = [
+  { time:'12:00', type:'Rampage',  status:'прошёл', note:'лут забрал mfaker_' },
+  { time:'15:30', type:'Pidoras',  status:'идёт',   note:'до приземления 4:12' },
+  { time:'18:00', type:'Gerkules', status:'план',   note:'alert в боссбаре' },
+  { time:'20:15', type:'Rampage',  status:'план',   note:'следи за чатом' },
+];
+function renderDropAnnonces() {
+  const wrap = $('#dropList'); if (!wrap) return;
+  wrap.innerHTML = DROP_ANNOUNCE.map(d => `
+    <div class="player" style="justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="chip" style="min-width:52px">${esc(d.time)}</span>
+        <div>
+          <div class="player-name">${esc(d.type)}</div>
+          <div class="player-status">🪂 ${esc(d.note)}</div>
+        </div>
+      </div>
+      <span class="badge-pill ${d.status==='прошёл'?'badge-g':d.status==='идёт'?'badge-r':'badge-b'}">${esc(d.status)}</span>
+    </div>`).join('');
+}
+
+/* ---------- магазин (бета, курсы как на FunPay) ---------- */
+const PACKS = [
+  { p:100,   r:1 },
+  { p:500,   r:5 },
+  { p:1000,  r:10 },
+  { p:5000,  r:50 },
+  { p:10000, r:100 },
+];
+const FUNPAY_URL = 'https://funpay.com/lots/offer?id=87056898';
+let selectedPack = null;
+function renderPacks() {
+  const wrap = $('#packList'); if (!wrap) return;
+  wrap.innerHTML = PACKS.map(pk => `
+    <button data-pack="${pk.p}" class="filter" style="text-align:center;padding:12px;border-radius:6px;width:100%">
+      <div style="font-size:15px;font-weight:800;color:var(--accent-text)">${pk.p}&nbsp;П</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">${pk.r} ₽</div>
+    </button>`).join('');
+  wrap.addEventListener('click', e => {
+    const b = e.target.closest('[data-pack]'); if (!b) return;
+    selectedPack = Number(b.dataset.pack);
+    $$('#packList [data-pack]').forEach(x => x.classList.toggle('active', x === b));
+    const pk = PACKS.find(x => x.p === selectedPack);
+    const pEl = $('#donatePack'); if (pEl) pEl.value = pk.p + ' П-Монет';
+    const aEl = $('#donateAmount'); if (aEl) aEl.value = pk.r + ' ₽';
+    const m = $('#donateMsg'); if (m) { m.className=''; m.textContent=''; }
+  });
+}
+function initDonate() {
+  if (!$('#donatePayBtn')) return;
+  renderPacks();
+  const nick = $('#donateNick');
+  if (nick) nick.addEventListener('input', () => { const m=$('#donateMsg'); if(m){m.className='';m.textContent='';} });
+  $('#donatePayBtn').addEventListener('click', () => {
+    const m = $('#donateMsg');
+    const n = (nick && nick.value.trim()) || '';
+    if (!n) { m.className='msg msg-err'; m.textContent='Укажи ник Minecraft'; return; }
+    if (!selectedPack) { m.className='msg msg-err'; m.textContent='Выбери тариф'; return; }
+    m.className='msg msg-ok';
+    m.textContent = 'Заявка: ' + n + ' · ' + selectedPack + ' П. Открываем FunPay…';
+    window.open(FUNPAY_URL, '_blank', 'noopener');
+  });
+}
+
+const BADGES = [
   { id:'opening',   name:'Открытие сервера', sym:'❄', desc:'Ты был при открытии сервера в 2026', item:'снежок' },
   { id:'y2026',     name:'Играл в 2026',     sym:'✦', desc:'Зашёл на сервер в 2026 году',       item:'фейерверк' },
   { id:'y2027',     name:'Играл в 2027',     sym:'✧', desc:'Зашёл на сервер в 2027 году',       item:'звезда Незера' },
@@ -609,11 +715,14 @@ document.addEventListener('DOMContentLoaded', () => {
   renderNews();
   renderNewsTeaser();
   renderSkins();
+  renderServerStatus();
+  renderDropAnnonces();
   initCommands();
   initProfile();
   renderClanSelect();
   initGuideTabs();
   initAdmin();
+  initDonate();
   initReveal();
 });
 

@@ -33,6 +33,7 @@
         <a data-nav="guides"  href="guides.html">Гайды</a>
         <a data-nav="events"  href="events.html">Ивенты</a>
         <a data-nav="economy" href="economy.html">Экономика</a>
+        <a data-nav="donate"  href="donate.html">Магазин</a>
         <a data-nav="news"    href="news.html">Новости</a>
         <a data-nav="profile" href="profile.html">Профиль</a>
         <a data-nav="tops"    href="tops.html">Топы</a>
@@ -65,6 +66,36 @@
       </div>
     </section>
 
+    <!-- ===== БЛОК MAX ===== -->
+    <div class="card max-card" style="margin-top:16px">
+      <div class="max-logo"><img src="assets/img/max-logo.png" alt="MAX логотип" data-donk-img></div>
+      <div class="max-text">
+        <h2>Заходи в наш MAX 💬</h2>
+        <p style="margin:0;color:var(--muted);font-size:14px">Новости, анонсы аирдропов, флуд и связь с админами — всё в нашем чате. Жми и вступай!</p>
+      </div>
+      <a class="btn btn-primary" href="https://max.ru/join/DN27h6RYePJF9bYaRpKdtENzoHv5yMEeMvJWUiX7-DM" target="_blank" rel="noopener">Вступить в MAX →</a>
+    </div>
+
+    <!-- ===== СТАТУС СЕРВЕРА ===== -->
+    <h2 class="page-title" style="margin-top:32px">📈 Статус сервера</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>⏱ Часы онлайн сегодня</h2>
+        <div style="font-size:26px;font-weight:800;color:var(--accent-text)"><span id="uptimeToday">0 ч 0 мин</span></div>
+        <p class="hint" style="margin-top:6px">Суммарное время, когда сервер был доступен сегодня.</p>
+      </div>
+      <div class="card">
+        <h2>📊 Активность за неделю</h2>
+        <div id="statusChart" style="min-height:180px"></div>
+        <p class="hint" id="statusNote" style="margin-top:8px"></p>
+      </div>
+    </div>
+
+    <!-- ===== АНОНСЫ АИРДРОПОВ ===== -->
+    <h2 class="page-title" style="margin-top:32px">🪂 Анонсы аирдропов</h2>
+    <p class="lead">Расписание запусков: прошлые, текущие и запланированные. Живые анонсы появятся при подключении бэкенда.</p>
+    <div id="dropList" style="display:grid;gap:8px"></div>
+
     <h2 class="page-title">🆕 Свежие новости</h2>
     <div class="grid grid-2" id="newsTeaser" style="margin-bottom:24px"></div>
     <div style="margin-bottom:24px"><a class="btn" href="news.html">Все новости →</a></div>
@@ -76,6 +107,7 @@
       <a class="tile" href="profile.html"><div class="icon">👤</div><div class="name">Профиль</div><div class="desc">Вход по нику, клан и настройка визуала</div></a>
       <a class="tile" href="events.html"><div class="icon">🎁</div><div class="name">Ивенты и кастомные предметы</div><div class="desc">Аирдропы, сокровище, предметы</div></a>
       <a class="tile" href="economy.html"><div class="icon">💰</div><div class="name">Экономика</div><div class="desc">Как заработать и потратить</div></a>
+      <a class="tile" href="donate.html"><div class="icon">🛒</div><div class="name">Магазин</div><div class="desc">П-Монеты онлайн (бета)</div></a>
       <a class="tile" href="tops.html"><div class="icon">🏆</div><div class="name">Топы</div><div class="desc">Игроки и кланы по деньгам</div></a>
     </section>
     <p id="demoNote" class="hint" style="color:var(--muted)"></p>

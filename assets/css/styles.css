@@ -509,3 +509,42 @@ svg.donk-fallback { width: 100%; height: 100%; display: block; }
   background: var(--surface-inset);
   padding: 8px 12px; margin: 10px 0;
 }
+
+/* ============================================================
+   ГРАФИК АКТИВНОСТИ СЕРВЕРА
+   ============================================================ */
+.chart {
+  display: flex; align-items: flex-end; gap: 8px;
+  height: 150px; padding: 8px 4px 0;
+  margin-top: 8px;
+}
+.chart-bar {
+  flex: 1; position: relative;
+  background: linear-gradient(180deg, var(--accent), var(--accent-text));
+  border: 2px solid var(--border-dark);
+  min-height: 6px;
+  display: flex; align-items: flex-start; justify-content: center;
+}
+.chart-bar:hover { filter: brightness(1.15); }
+.chart-val {
+  font-family: var(--mc-font); font-size: 7px;
+  color: #fff; text-shadow: 1px 1px 0 rgba(0,0,0,.6);
+  position: absolute; top: -16px; left: 0; right: 0; text-align: center;
+}
+.chart-day { font-size: 11px; color: var(--muted); }
+
+/* ============================================================
+   БЛОК MAX
+   ============================================================ */
+.max-card { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.max-logo {
+  width: 72px; height: 72px; flex-shrink: 0;
+  border: 3px solid var(--border-dark);
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.max-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.max-text { flex: 1; min-width: 200px; }
+.max-text h2 { margin: 0 0 4px; }
+
