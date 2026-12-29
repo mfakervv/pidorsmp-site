@@ -244,8 +244,96 @@ function initGuideTabs() {
   }));
 }
 
-/* ---------- бейджи (из achievements.sk) ---------- */
-const BADGES = [
+/* ---------- новости (сохраняются локально, правятся через админку) ---------- */
+const DEFAULT_NEWS = [
+  { id:1, date:'2026-12-29', tag:'обновление', title:'Вайп и новый сезон', text:'Готовимся к вайпу — следи за анонсами в игре и в MAX-группе. Не храни всё в одном месте.' },
+  { id:2, date:'2026-12-25', tag:'ивент', title:'Аирдропы снова в деле', text:'Запущены аирдропы тиров Rampage, Pidoras и Gerkules. Лови боссбар — и беги за сундуком!' },
+  { id:3, date:'2026-12-20', tag:'новое', title:'Значки /badges', text:'Добавили систему значков: символ встаёт перед ником, клан остаётся в суффиксе. Смотри в /badges.' },
+  { id:4, date:'2026-12-18', tag:'новое', title:'Голосовой чат', text:'На сервере работает Simple Voice Chat — нажми V и говори. Моды ставь с Modrinth/CurseForge.' },
+];
+function getNews() {
+  const saved = LS.get('news', null);
+  const list = Array.isArray(saved) && saved.length ? saved : DEFAULT_NEWS;
+  return list.slice().sort((a,b) => (b.id||0) - (a.id||0));
+}
+function renderNews() {
+  const wrap = $('#newsList'); if (!wrap) return;
+  getNews().forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'card news-card';
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="chip">${esc(n.date)}</span>
+        <span class="badge-pill badge-b">${esc(n.tag||'новое')}</span>
+      </div>
+      <h2 style="margin-top:10px">${esc(n.title)}</h2>
+      <p style="margin:0;color:var(--muted)">${esc(n.text)}</p>`;
+    wrap.appendChild(el);
+  });
+}
+function renderNewsTeaser() {
+  const wrap = $('#newsTeaser'); if (!wrap) return;
+  const list = getNews().slice(0, 2);
+  wrap.innerHTML = list.map(n => `
+    <div class="card">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="chip">${esc(n.date)}</span>
+        <span class="badge-pill badge-b">${esc(n.tag||'новое')}</span>
+      </div>
+      <h2 style="margin-top:10px">${esc(n.title)}</h2>
+      <p style="margin:0;color:var(--muted)">${esc(n.text)}</p>
+    </div>`).join('');
+}
+
+/* ---------- кланы (UltimateTeams — демо, правятся/показ в профиле) ---------- */
+const CLAN_PRESETS = ['🗡 Донкары', '👑 Легион', '⚔ Nevermore', '🛡 Бастион', '🐺 Хорда', '— без клана'];
+const CLANS = [
+  { name:'🗡 Донкары', tag:'DK', money:48200, kills:214, missions:42, members:9, color:'#58a6ff' },
+  { name:'👑 Легион',  tag:'LG', money:35900, kills:187, missions:36, members:12, color:'#f778ba' },
+  { name:'⚔ Nevermore', tag:'NV', money:21400, kills:163, missions:28, members:7, color:'#7ee787' },
+  { name:'🛡 Бастион', tag:'BS', money:12800, kills:91,  missions:19, members:5, color:'#d2a8ff' },
+  { name:'🐺 Хорда',   tag:'HR', money:7400,  kills:64,  missions:12, members:6, color:'#ffa657' },
+];
+function renderClanTops() {
+  const wrap = $('#clanTops'); if (!wrap) return;
+  const by = (key) => [...CLANS].sort((a,b) => b[key]-a[key]);
+  const card = (title, list, fmt) => `
+    <div class="card">
+      <h2>${title}</h2>
+      <div style="display:grid;gap:4px">
+        ${list.map((c,i) => `
+          <div class="top-row">
+            <div class="top-rank">${i+1}</div>
+            <div style="width:12px;height:12px;background:${c.color};border:2px solid var(--border-dark);flex-shrink:0"></div>
+            <div class="top-name">${esc(c.name)} <span style="color:var(--muted)">[${esc(c.tag)}]</span></div>
+            <div class="top-val">${fmt(c)}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  wrap.innerHTML = card('💰 Кланы по деньгам', by('money'), c => c.money.toLocaleString('ru-RU')+' Минитов')
+    + card('⚔️ Кланы по убийствам', by('kills'), c => c.kills+' убийств')
+    + card('🎯 Кланы по миссиям', by('missions'), c => c.missions+' миссий');
+}
+
+/* ---------- галерея скинов (полные скины mc-heads) ---------- */
+const SKIN_PLAYERS = ['mfaker_','Nirf676767','M0nesyXDonk','kosctya67','Notch','donk','Gerkules','Rampage'];
+function renderSkins() {
+  const wrap = $('#skinsList'); if (!wrap) return;
+  const players = SKIN_PLAYERS.slice();
+  // тасуем
+  for (let i = players.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [players[i], players[j]] = [players[j], players[i]];
+  }
+  wrap.innerHTML = players.map(p => `
+    <div class="player" style="flex-direction:column;text-align:center;padding:12px">
+      <div style="height:120px;overflow:hidden;display:flex;align-items:flex-end">
+        <img src="https://mc-heads.net/body/${encodeURIComponent(p)}/right" alt="скин ${esc(p)}"
+             loading="lazy" style="height:120px;margin:0 auto" onerror="this.parentElement.innerHTML='&lt;div class=&quot;hint&quot;&gt;?&lt;/div&gt;'">
+      </div>
+      <div class="player-name" style="margin-top:8px">${esc(p)}</div>
+    </div>`).join('');
+}const BADGES = [
   { id:'opening',   name:'Открытие сервера', sym:'❄', desc:'Ты был при открытии сервера в 2026', item:'снежок' },
   { id:'y2026',     name:'Играл в 2026',     sym:'✦', desc:'Зашёл на сервер в 2026 году',       item:'фейерверк' },
   { id:'y2027',     name:'Играл в 2027',     sym:'✧', desc:'Зашёл на сервер в 2027 году',       item:'звезда Незера' },
@@ -262,7 +350,7 @@ const LS = {
 };
 const NICK_RE = /^[A-Za-z0-9_]{3,16}$/;
 let currentNick = null;
-let vis = { nick:'', badge:'opening', color:'accent' };
+let vis = { nick:'', badge:'opening', color:'accent', clan:'' };
 
 /* ---------- профиль ---------- */
 function setLoginMsg(txt, ok) {
@@ -274,8 +362,9 @@ function visPreviewHtml() {
   const nick = vis.nick || currentNick || 'Игрок';
   const badge = BADGES.find(b => b.id === vis.badge);
   const badgeTxt = badge ? ` ${badge.sym} ${badge.name}` : '';
+  const clanTxt = vis.clan && vis.clan !== '— без клана' ? ` · ${vis.clan}` : '';
   return `<div style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);font-weight:700">
-    <span style="color:var(--accent-text)">${esc(badgeTxt.trim())}</span> ${esc(nick)}
+    <span style="color:var(--accent-text)">${esc(badgeTxt.trim())}</span> ${esc(nick)}<span style="color:var(--muted)">${esc(clanTxt)}</span>
   </div>`;
 }
 function renderPreview() { const p = $('#visPreview'); if (p) p.innerHTML = visPreviewHtml(); }
@@ -323,7 +412,7 @@ function openProfile(nick) {
   if (!$('#profileCard') || !$('#loginWrap')) return;
   currentNick = nick;
   const saved = LS.get('vis_'+nick, null);
-  vis = saved || { nick:'', badge:'opening', color:'accent' };
+  vis = saved || { nick:'', badge:'opening', color:'accent', clan:'' };
   const onlineNicks = ['M0nesyXDonk','Nirf676767','mfaker_','kosctya67'];
   const isOnline = onlineNicks.includes(nick);
   const stats = { job:'Шахтёр', team:'—', balance: Math.floor(Math.random()*5000)+500, points: Math.floor(Math.random()*150), kills: Math.floor(Math.random()*80), deaths: Math.floor(Math.random()*60) };
@@ -335,13 +424,14 @@ function openProfile(nick) {
   $('#profAvatar').src = `https://mc-heads.net/avatar/${nick}/128`;
   $('#profBody').src = `https://mc-heads.net/body/${nick}/right`;
   $('#profJob').textContent = stats.job;
-  $('#profTeam').textContent = stats.team;
+  $('#profTeam').textContent = (vis.clan && vis.clan !== '— без клана') ? vis.clan : stats.team;
   $('#profBalance').textContent = stats.balance + ' Минитов';
   $('#profPoints').textContent = stats.points + ' П-Монет';
   $('#profKills').textContent = stats.kills;
   $('#profDeaths').textContent = stats.deaths;
-  $('#visNick').value = vis.nick;
+  $('#visNick').value = vis.nick || '';
   renderBadges();
+  renderClanSelect();
   const preview = $('#visPreview');
   const editor = preview && preview.closest('.card');
   if (editor) editor.classList.remove('hidden');
@@ -365,10 +455,127 @@ function initProfile() {
     if (!currentNick) return;
     LS.set('vis_'+currentNick, vis);
     const m = $('#visMsg');
-    if (m) { m.textContent = 'Визуал сохранён локально (демо). При наличии бэкенда уйдёт POST /api/profile/'+currentNick; m.className='msg msg-ok'; }
+    if (m) { m.textContent = 'Визуал и клан сохранены. При наличии бэкенда уйдёт POST /api/profile/'+currentNick; m.className='msg msg-ok'; }
+    syncProfileClan();
     try { fetch('/api/profile/'+encodeURIComponent(currentNick), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(vis)}).catch(()=>{}); } catch(e){}
   });
+  if ($('#resetVisualBtn')) $('#resetVisualBtn').addEventListener('click', () => {
+    vis = { nick:'', badge:'opening', color:'accent', clan:'' };
+    const ni = $('#visNick'); if (ni) ni.value = '';
+    renderBadges();
+    renderClanSelect();
+    renderPreview();
+    syncProfileClan();
+    showToast('Визуал сброшен');
+  });
   fillBadgesInfo();
+}
+
+/* ---------- кланы в профиле ---------- */
+function renderClanSelect() {
+  const wrap = $('#visClans'); if (!wrap) return;
+  wrap.innerHTML = CLAN_PRESETS.map(c => `
+    <button data-clan="${esc(c)}" class="btn btn-sm ${vis.clan===c?'btn-primary':''}" style="border-radius:999px">${esc(c)}</button>`).join('');
+  wrap.addEventListener('click', e => {
+    const b = e.target.closest('[data-clan]'); if (!b) return;
+    vis.clan = b.dataset.clan;
+    renderClanSelect();
+    renderPreview();
+  });
+}
+function syncProfileClan() {
+  const el = $('#profTeam'); if (!el) return;
+  el.textContent = vis.clan && vis.clan !== '— без клана' ? vis.clan : '—';
+}
+
+/* ---------- анимация входа (donk подпрыгивает + частицы) ---------- */
+function donkBurst() {
+  const donk = $('.hero-img .donk, .hero-img');
+  if (donk) {
+    donk.classList.remove('donk-jump');
+    void donk.offsetWidth;
+    donk.classList.add('donk-jump');
+  }
+  // частицы
+  const hero = $('.hero-img');
+  if (!hero) return;
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.style.left = (30 + Math.random() * 40) + '%';
+    p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+    p.style.setProperty('--dy', (-(40 + Math.random() * 140)) + 'px');
+    p.style.background = ['#55ff55','#ffffff','#7ee787','#ffd879'][i % 4];
+    hero.appendChild(p);
+    setTimeout(() => p.remove(), 1200);
+  }
+}
+// привязываем burst к копированию IP
+(function() {
+  const orig = window.copyIp;
+  window.copyIp = async function() {
+    if (typeof orig === 'function' && orig !== donkBurst) await orig();
+    donkBurst();
+  };
+})();
+
+/* ---------- админ-панель (демо, без реального доступа к серверу) ---------- */
+const ADMIN_PASS = 'pidor2026';
+function adminAuthed() { try { return sessionStorage.getItem('psmp_admin') === '1'; } catch(e){ return false; } }
+function adminLogin() {
+  const el = $('#adminPass');
+  if (!el) return;
+  if (el.value.trim() === ADMIN_PASS) {
+    try { sessionStorage.setItem('psmp_admin','1'); } catch(e){}
+    $('#adminLoginBox')?.classList.add('hidden');
+    $('#adminPanel')?.classList.remove('hidden');
+    showToast('Вход выполнен');
+  } else {
+    const m = $('#adminMsg'); if (m) { m.className = 'msg msg-err'; m.textContent = 'Неверный пароль'; }
+  }
+}
+function adminLogout() {
+  try { sessionStorage.removeItem('psmp_admin'); } catch(e){}
+  location.reload();
+}
+function renderAdminNews() {
+  const tbody = $('#adminNewsRows'); if (!tbody) return;
+  tbody.innerHTML = getNews().map(n => `
+    <tr>
+      <td>${esc(n.date)}</td>
+      <td>${esc(n.title)}</td>
+      <td style="color:var(--muted)">${esc(n.text)}</td>
+      <td><button data-del-news="${n.id}" class="btn btn-sm" onclick="">✕</button></td>
+    </tr>`).join('');
+  tbody.querySelectorAll('[data-del-news]').forEach(b => b.addEventListener('click', () => {
+    const list = getNews().filter(x => x.id !== Number(b.dataset.delNews));
+    LS.set('news', list);
+    renderAdminNews();
+    showToast('Новость удалена');
+  }));
+}
+function adminAddNews() {
+  const t = $('#adminNewsTitle'); const x = $('#adminNewsText'); const d = $('#adminNewsDate'); const tag = $('#adminNewsTag');
+  if (!t || !x) return;
+  const date = d && d.value ? d.value : new Date().toISOString().slice(0,10);
+  const list = getNews();
+  const id = Math.max(0, ...list.map(n => n.id || 0)) + 1;
+  list.unshift({ id, date, title:t.value.trim()||'Без заголовка', text:x.value.trim()||'', tag:(tag&&tag.value)||'новое' });
+  LS.set('news', list);
+  t.value=''; x.value=''; if (tag) tag.value='новое';
+  renderAdminNews();
+  showToast('Новость добавлена');
+}
+function initAdmin() {
+  if (!$('#adminLoginBox') && !$('#adminPanel')) return;
+  const authed = adminAuthed();
+  $('#adminLoginBox')?.classList.toggle('hidden', authed);
+  $('#adminPanel')?.classList.toggle('hidden', !authed);
+  if (authed) renderAdminNews();
+  $('#adminLoginBtn')?.addEventListener('click', adminLogin);
+  $('#adminPass')?.addEventListener('keydown', e => { if (e.key==='Enter') adminLogin(); });
+  $('#adminLogoutBtn')?.addEventListener('click', adminLogout);
+  $('#adminAddNewsBtn')?.addEventListener('click', adminAddNews);
 }
 
 /* ---------- плавное появление (снизу-вверх) ---------- */
@@ -398,8 +605,23 @@ document.addEventListener('DOMContentLoaded', () => {
   bindDonkFallbacks(document);
   loadOnline();
   renderTops();
+  renderClanTops();
+  renderNews();
+  renderNewsTeaser();
+  renderSkins();
   initCommands();
   initProfile();
+  renderClanSelect();
   initGuideTabs();
+  initAdmin();
   initReveal();
+});
+
+// хук для автокопирования после DOM
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof donkBurst === 'function') {
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-copy-ip]')) donkBurst();
+    });
+  }
 });

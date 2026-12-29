@@ -33,8 +33,10 @@
         <a data-nav="guides"  href="guides.html">Гайды</a>
         <a data-nav="events"  href="events.html">Ивенты</a>
         <a data-nav="economy" href="economy.html">Экономика</a>
+        <a data-nav="news"    href="news.html">Новости</a>
         <a data-nav="profile" href="profile.html">Профиль</a>
         <a data-nav="tops"    href="tops.html">Топы</a>
+        <a data-nav="admin"   href="admin.html">Админ</a>
       </nav>
     </div>
   </header>
@@ -63,16 +65,24 @@
       </div>
     </section>
 
+    <h2 class="page-title">🆕 Свежие новости</h2>
+    <div class="grid grid-2" id="newsTeaser" style="margin-bottom:24px"></div>
+    <div style="margin-bottom:24px"><a class="btn" href="news.html">Все новости →</a></div>
+
     <h2 class="page-title">Разделы</h2>
     <section class="tiles">
       <a class="tile" href="start.html"><div class="icon">⛏</div><div class="name">Начать играть</div><div class="desc">IP, онлайн и войс-чат</div></a>
       <a class="tile" href="guides.html"><div class="icon">📘</div><div class="name">Гайды</div><div class="desc">Команды, правила, новичку и FAQ</div></a>
-      <a class="tile" href="profile.html"><div class="icon">👤</div><div class="name">Профиль</div><div class="desc">Вход по нику и настройка визуала</div></a>
-      <a class="tile" href="events.html"><div class="icon">🎁</div><div class="name">Ивенты и обновления</div><div class="desc">Аирдропы, сокровище, новинки</div></a>
+      <a class="tile" href="profile.html"><div class="icon">👤</div><div class="name">Профиль</div><div class="desc">Вход по нику, клан и настройка визуала</div></a>
+      <a class="tile" href="events.html"><div class="icon">🎁</div><div class="name">Ивенты и кастомные предметы</div><div class="desc">Аирдропы, сокровище, предметы</div></a>
       <a class="tile" href="economy.html"><div class="icon">💰</div><div class="name">Экономика</div><div class="desc">Как заработать и потратить</div></a>
-      <a class="tile" href="tops.html"><div class="icon">🏆</div><div class="name">Топы</div><div class="desc">Богатейшие и самые сильные</div></a>
+      <a class="tile" href="tops.html"><div class="icon">🏆</div><div class="name">Топы</div><div class="desc">Игроки и кланы по деньгам</div></a>
     </section>
     <p id="demoNote" class="hint" style="color:var(--muted)"></p>
+
+    <h2 class="page-title">🖼 Скины игроков</h2>
+    <p class="lead">Полные скины завсегдатаев сервера (обновляются при заходе).</p>
+    <div class="skins-grid" id="skinsList"></div>
   </main>
 
   <footer class="footer">

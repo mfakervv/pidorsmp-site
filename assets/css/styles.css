@@ -446,3 +446,66 @@ svg.donk-fallback { width: 100%; height: 100%; display: block; }
   .brand-logo { font-size: 12px; }
 }
 .demo-note { color: var(--warn); }
+
+/* ============================================================
+   АНИМАЦИЯ ВХОДА: donk-jump + частицы
+   ============================================================ */
+.donk-jump { animation: donkJump .55s cubic-bezier(.3,.1,.3,1.2); }
+@keyframes donkJump {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-26px) scale(1.06); }
+  60% { transform: translateY(0) scale(.97); }
+  80% { transform: translateY(-8px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+.hero-img .donk { position: relative; }
+.particle {
+  position: absolute;
+  bottom: 20%;
+  width: 8px; height: 8px;
+  transform: rotate(45deg);
+  animation: particleFly 1.1s ease-out forwards;
+  pointer-events: none;
+  z-index: 5;
+}
+@keyframes particleFly {
+  from { opacity: 1; transform: translate(0,0) rotate(45deg) scale(1); }
+  to { opacity: 0; transform: translate(var(--dx,60px), var(--dy,-120px)) rotate(135deg) scale(.3); }
+}
+
+/* ============================================================
+   НОВОСТИ
+   ============================================================ */
+.news-card { display: grid; gap: 0; }
+.news-card h2 { margin-top: 10px !important; }
+.news-list { display: grid; gap: 14px; }
+
+/* ============================================================
+   ГАЛЕРЕЯ СКИНОВ
+   ============================================================ */
+.skins-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+/* ============================================================
+   КЛАНЫ
+   ============================================================ */
+.clan-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 9px;
+  border: 2px solid var(--border);
+  background: var(--surface-inset);
+  border-radius: 0;
+  font-size: 12px; font-weight: 700;
+}
+
+/* ============================================================
+   АДМИН-ПАНЕЛЬ
+   ============================================================ */
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.admin-table th, .admin-table td { text-align: left; padding: 8px 10px; border-bottom: 2px solid var(--border); vertical-align: top; }
+.admin-table th { font-family: var(--mc-font); font-size: 9px; letter-spacing: 1px; color: var(--muted); }
+.admin-note {
+  font-size: 12px; color: var(--warn);
+  border: 2px solid var(--warn);
+  background: var(--surface-inset);
+  padding: 8px 12px; margin: 10px 0;
+}
