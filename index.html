@@ -1,156 +1,90 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PidorSMP — главная | Minecraft сервер 1.21.11</title>
+<title>PidorSMP — главная | Minecraft 1.21.11</title>
 <meta name="description" content="PidorSMP — Minecraft-сервер 1.21.11: выживание, аирдропы, миссии, кастомные предметы, голосовой чат. IP: pidorSMP.aternos.me:44087">
-<script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config = {
-  theme: { extend: {
-    colors: { neon: { purple:'#8A2BE2', pink:'#FF69B4', gold:'#FFD700', blue:'#00BFFF' }, bg: { 900:'#0a0612', 800:'#120a1f', 700:'#1a1030' } },
-  }},
-};
+(function(){ var s=localStorage.getItem('psmp_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); document.documentElement.dataset.theme=s; })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
-<body data-page="home" class="bg-bg-900 text-gray-100 min-h-screen bg-grid">
-
-  <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-50 bg-bg-900/90 backdrop-blur border-b border-neon-purple/30">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="flex items-center justify-between h-16">
-        <a href="index.html" class="flex items-center gap-3 font-extrabold tracking-wide" style="min-width:0">
-          <span class="w-9 h-9 shrink-0" data-donk="36"></span>
-          <span class="text-xl truncate">
-            <span class="gradient-text">PidorSMP</span>
-            <span class="hidden sm:inline text-xs text-neon-blue align-middle ml-2">v1.21.11</span>
-          </span>
+<body data-page="home">
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-avatar"><img src="assets/img/donk.jpg" alt="donk" data-donk-img></span>
+          <span>PidorSMP <small>v1.21.11</small></span>
         </a>
-        <button data-copy-ip class="text-xs md:text-sm px-3 py-2 rounded-lg bg-neon-purple/20 border border-neon-purple/60 hover:bg-neon-purple/40 transition font-semibold shrink-0" title="Скопировать IP">
-          <span class="sm:hidden">IP</span>
-          <span class="hidden sm:inline">pidorSMP.aternos.me:44087</span>
-        </button>
+        <div class="header-actions">
+          <button class="btn btn-sm" data-copy-ip title="Скопировать IP"><span class="hide-sm">pidorSMP.aternos.me:44087</span><span class="hide-lg">IP</span></button>
+          <button class="btn icon-btn" id="themeBtn" title="Сменить тему">🌙</button>
+        </div>
       </div>
-      <!-- NAV -->
-      <nav class="flex gap-1 overflow-x-auto scrollbar-thin pb-2 -mx-1 px-1">
-        <a data-nav="home"     href="index.html"    class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🏠 Главная</a>
-        <a data-nav="online"   href="online.html"   class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">👥 Кто играет</a>
-        <a data-nav="profile"  href="profile.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">👤 Профиль</a>
-        <a data-nav="updates"  href="updates.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🚀 Обновление</a>
-        <a data-nav="commands" href="commands.html" class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">⚡ Команды</a>
-        <a data-nav="economy"  href="economy.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">💰 Экономика</a>
-        <a data-nav="events"   href="events.html"   class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🎁 Ивенты</a>
-        <a data-nav="voice"    href="voice.html"    class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🎙 Войс-чат</a>
-        <a data-nav="tops"     href="tops.html"     class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🏆 Топы</a>
+      <nav class="nav">
+        <a data-nav="home"     href="index.html">Главная</a>
+        <a data-nav="online"   href="online.html">Кто играет</a>
+        <a data-nav="profile"  href="profile.html">Профиль</a>
+        <a data-nav="updates"  href="updates.html">Обновление</a>
+        <a data-nav="commands" href="commands.html">Команды</a>
+        <a data-nav="economy"  href="economy.html">Экономика</a>
+        <a data-nav="events"   href="events.html">Ивенты</a>
+        <a data-nav="voice"    href="voice.html">Войс-чат</a>
+        <a data-nav="tops"     href="tops.html">Топы</a>
       </nav>
     </div>
   </header>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed left-1/2 -translate-x-1/2 top-20 z-[100] px-4 py-2 rounded-xl bg-bg-700 border border-neon-gold/70 text-neon-gold font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">IP скопирован!</div>
+  <div class="toast" id="toast">IP скопирован!</div>
 
-  <main class="max-w-6xl mx-auto px-4 pb-16">
-
-    <!-- ==================== HERO ==================== -->
-    <section class="py-10 md:py-16">
-      <div class="grid md:grid-cols-2 gap-10 items-center">
-        <div>
-          <p class="text-neon-blue font-semibold tracking-widest uppercase text-sm mb-2 animate-pulse-glow">◆ Аternos-выживание · 1.21.11</p>
-          <h1 class="text-4xl md:text-6xl font-black leading-tight">
-            <span class="gradient-text neon-text-p">PidorSMP</span>
-          </h1>
-          <p class="mt-4 text-gray-300 text-lg">Выживание на <span class="text-neon-gold font-bold">1.21.11</span>: аирдропы, миссии, донатный магазин, экономика и голосовой чат. Заходи — у нас весело и громко на весь войс.</p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <button data-copy-ip class="px-5 py-2.5 rounded-xl bg-neon-purple hover:bg-neon-purple/80 transition font-bold neon-border">⚡ Скопировать IP</button>
-            <a href="online.html" class="px-5 py-2.5 rounded-xl bg-neon-blue/15 border border-neon-blue/60 hover:bg-neon-blue/30 transition font-bold">Кто сейчас в игре →</a>
-          </div>
-          <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div class="p-3 rounded-xl bg-bg-800 border border-neon-purple/40"><div class="text-2xl font-black text-neon-purple">1.21.11</div><div class="text-xs text-gray-400">Версия</div></div>
-            <div class="p-3 rounded-xl bg-bg-800 border border-neon-pink/40"><div class="text-2xl font-black text-neon-pink" id="onlineCountHero">…</div><div class="text-xs text-gray-400">Онлайн</div></div>
-            <div class="p-3 rounded-xl bg-bg-800 border border-neon-gold/40"><div class="text-2xl font-black text-neon-gold">&#127795;</div><div class="text-xs text-gray-400">Аирдропы</div></div>
-            <div class="p-3 rounded-xl bg-bg-800 border border-neon-blue/40"><div class="text-2xl font-black text-neon-blue">V</div><div class="text-xs text-gray-400">Войс</div></div>
-          </div>
-          <p class="mt-3 text-xs text-gray-500">* Aternos может быть оффлайн или в очереди — просто зайди позже. IP: <button data-copy-ip class="text-neon-blue hover:underline">pidorSMP.aternos.me:44087</button></p>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1 style="margin-top:0">PidorSMP —<br>просто играй и не бойся</h1>
+        <p class="sub">Выживание на <b>1.21.11</b>: аирдропы, миссии, магазины, донат и голосовой чат прямо в игре. Заходи — будет весело.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-copy-ip>Скопировать IP</button>
+          <a class="btn" href="online.html">Кто в игре сейчас</a>
         </div>
-        <!-- donk CS2 hero -->
-        <div class="flex items-center justify-center">
-          <div class="w-56 h-56 md:w-80 md:h-80 animate-float filter drop-shadow-[0_0_35px_rgba(138,43,226,.55)]" data-donk="big"></div>
+        <div class="grid grid-4" style="margin-top:26px">
+          <div class="card stat-card"><div class="value">1.21.11</div><div class="label">Версия</div></div>
+          <div class="card stat-card"><div class="value" id="onlineCountHero">…</div><div class="label">Сейчас онлайн</div></div>
+          <div class="card stat-card"><div class="value">V</div><div class="label">Войс-чат</div></div>
+          <div class="card stat-card"><div class="value">8</div><div class="label">Миссий</div></div>
         </div>
+        <p class="hint">* Aternos-сервер может быть оффлайн или в очереди — просто зайди чуть позже. IP: <button data-copy-ip style="background:none;border:none;color:var(--accent-text);font:inherit;font-weight:600;cursor:pointer">pidorSMP.aternos.me:44087</button></p>
+      </div>
+      <div class="hero-img">
+        <div class="donk"><img src="assets/img/donk.jpg" alt="donk — маскот сервера" data-donk-img></div>
       </div>
     </section>
 
-    <!-- ==================== ЧЕМ ЗАНИМАТЬСЯ ==================== -->
-    <section class="py-8">
-      <h2 class="text-2xl md:text-3xl font-black mb-5"><span class="neon-text-b">Чем тут заниматься</span></h2>
-      <div class="grid sm:grid-cols-3 gap-4">
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-purple/40 hover:border-neon-purple transition">
-          <div class="text-3xl">🪂</div>
-          <h3 class="mt-2 font-black text-neon-purple">Аирдропы</h3>
-          <p class="text-sm text-gray-400 mt-1">Запускай <code>/adrop</code>, следи за боссбаром — и забирай лут из дымящегося сундука за 5 минут.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-pink/40 hover:border-neon-pink transition">
-          <div class="text-3xl">🎯</div>
-          <h3 class="mt-2 font-black text-neon-pink">Миссии и награды</h3>
-          <p class="text-sm text-gray-400 mt-1">8 миссий на сервере. Выполняй в <code>/missions</code>, забирай призы в <code>/rewards</code>.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-bg-800 border border-neon-blue/40 hover:border-neon-blue transition">
-          <div class="text-3xl">🎙</div>
-          <h3 class="mt-2 font-black text-neon-blue">Голосовой чат</h3>
-          <p class="text-sm text-gray-400 mt-1">Simple Voice Chat + клавиша <b>V</b>. Скачивай моды с Modrinth/CurseForge (VPN при необходимости).</p>
-        </div>
-      </div>
+    <h2 class="page-title">Разделы</h2>
+    <section class="tiles">
+      <a class="tile" href="profile.html"><div class="icon">👤</div><div class="name">Профиль</div><div class="desc">Вход по нику и настройка визуала</div></a>
+      <a class="tile" href="online.html"><div class="icon">👥</div><div class="name">Кто играет</div><div class="desc">Живой онлайн с сервера</div></a>
+      <a class="tile" href="updates.html"><div class="icon">🚀</div><div class="name">Обновление</div><div class="desc">Аирдропы, головы, миссии</div></a>
+      <a class="tile" href="commands.html"><div class="icon">⚡</div><div class="name">Команды</div><div class="desc">Поиск по командам и фильтры</div></a>
+      <a class="tile" href="economy.html"><div class="icon">💰</div><div class="name">Экономика</div><div class="desc">Как заработать и потратить</div></a>
+      <a class="tile" href="events.html"><div class="icon">🎁</div><div class="name">Ивенты</div><div class="desc">Сокровище сервера и награды</div></a>
+      <a class="tile" href="voice.html"><div class="icon">🎙</div><div class="name">Войс-чат</div><div class="desc">Настройка Simple Voice Chat</div></a>
+      <a class="tile" href="tops.html"><div class="icon">🏆</div><div class="name">Топы</div><div class="desc">Богатейшие и самые сильные</div></a>
     </section>
-
-    <!-- ==================== РАЗДЕЛЫ ==================== -->
-    <section class="py-8">
-      <h2 class="text-2xl md:text-3xl font-black mb-5"><span class="neon-text-g">Разделы сайта</span></h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <a href="profile.html"  class="p-4 rounded-2xl bg-bg-800 border border-neon-purple/40 hover:border-neon-purple/90 hover:neon-border transition group">
-          <div class="text-2xl">👤</div><div class="mt-1 font-bold text-neon-purple group-hover:text-white transition">Профиль</div>
-          <div class="text-xs text-gray-500 mt-1">Вход по нику и настройка визуала</div>
-        </a>
-        <a href="updates.html"  class="p-4 rounded-2xl bg-bg-800 border border-neon-gold/40 hover:border-neon-gold/90 hover:neon-border transition group">
-          <div class="text-2xl">🚀</div><div class="mt-1 font-bold text-neon-gold group-hover:text-white transition">Обновление</div>
-          <div class="text-xs text-gray-500 mt-1">Аирдропы, головы, миссии и новинки</div>
-        </a>
-        <a href="commands.html" class="p-4 rounded-2xl bg-bg-800 border border-neon-blue/40 hover:border-neon-blue/90 hover:neon-border transition group">
-          <div class="text-2xl">⚡</div><div class="mt-1 font-bold text-neon-blue group-hover:text-white transition">Команды</div>
-          <div class="text-xs text-gray-500 mt-1">Поиск по командам и фильтры</div>
-        </a>
-        <a href="economy.html"  class="p-4 rounded-2xl bg-bg-800 border border-neon-gold/40 hover:border-neon-gold/90 hover:neon-border transition group">
-          <div class="text-2xl">💰</div><div class="mt-1 font-bold text-neon-gold group-hover:text-white transition">Экономика</div>
-          <div class="text-xs text-gray-500 mt-1">Как заработать и потратить</div>
-        </a>
-        <a href="online.html"   class="p-4 rounded-2xl bg-bg-800 border border-neon-blue/40 hover:border-neon-blue/90 hover:neon-border transition group">
-          <div class="text-2xl">👥</div><div class="mt-1 font-bold text-neon-blue group-hover:text-white transition">Кто играет</div>
-          <div class="text-xs text-gray-500 mt-1">Живой онлайн с сервера</div>
-        </a>
-        <a href="events.html"   class="p-4 rounded-2xl bg-bg-800 border border-neon-pink/40 hover:border-neon-pink/90 hover:neon-border transition group">
-          <div class="text-2xl">🎁</div><div class="mt-1 font-bold text-neon-pink group-hover:text-white transition">Ивенты</div>
-          <div class="text-xs text-gray-500 mt-1">Сокровище сервера и кастомные призы</div>
-        </a>
-        <a href="voice.html"    class="p-4 rounded-2xl bg-bg-800 border border-neon-purple/40 hover:border-neon-purple/90 hover:neon-border transition group">
-          <div class="text-2xl">🎙</div><div class="mt-1 font-bold text-neon-purple group-hover:text-white transition">Войс-чат</div>
-          <div class="text-xs text-gray-500 mt-1">Настройка Simple Voice Chat</div>
-        </a>
-        <a href="tops.html"     class="p-4 rounded-2xl bg-bg-800 border border-neon-gold/40 hover:border-neon-gold/90 hover:neon-border transition group">
-          <div class="text-2xl">🏆</div><div class="mt-1 font-bold text-neon-gold group-hover:text-white transition">Топы</div>
-          <div class="text-xs text-gray-500 mt-1">Богатейшие, по убийствам, миссиям</div>
-        </a>
-      </div>
-      <p id="demoNote" class="hidden text-xs text-gray-500 mt-4"></p>
-    </section>
+    <p id="demoNote" class="hint" style="color:var(--muted)"></p>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-neon-purple/30 bg-bg-800/60">
-    <div class="max-w-6xl mx-auto px-4 py-6 text-center text-sm text-gray-400">
-      <p class="font-bold"><span class="gradient-text">PidorSMP</span> — Minecraft v1.21.11</p>
-      <p class="mt-1">IP: <button data-copy-ip class="text-neon-blue hover:underline">pidorSMP.aternos.me:44087</button></p>
-      <p class="mt-1 text-xs text-gray-600">Хостинг: Aternos · Фан-сайт, не аффилирован с Mojang/Microsoft</p>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="copy"><b>PidorSMP</b> — Minecraft v1.21.11 · IP: <button data-copy-ip style="background:none;border:none;color:var(--accent-text);font:inherit;cursor:pointer">pidorSMP.aternos.me:44087</button></div>
+      <div class="copy">Хостинг: Aternos. Нужен голосовой чат? <a href="voice.html">Узнай, как настроить</a></div>
+      <div class="copy">Подпишись на <a href="https://max.ru/join/DN27h6RYePJF9bYaRpKdtENzoHv5yMEeMvJWUiX7-DM" target="_blank" rel="noopener">MAX-группу сервера →</a></div>
+      <div class="footer-attr">Фото маскота: Wikimedia Commons (Даниил «donk» Крышковец), CC BY-SA. Фан-сайт, не аффилирован с Mojang/Microsoft.</div>
     </div>
   </footer>
 

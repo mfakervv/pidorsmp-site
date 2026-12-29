@@ -1,139 +1,118 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Профиль | PidorSMP</title>
-<meta name="description" content="Вход по нику и настройка визуала в игре на PidorSMP: префикс, значок /badges, цвет ника.">
-<script src="https://cdn.tailwindcss.com"></script>
+<meta name="description" content="Вход по нику и настройка визуала в игре: значок /badges, префикс, цвет ника на PidorSMP.">
 <script>
-tailwind.config = {
-  theme: { extend: {
-    colors: { neon: { purple:'#8A2BE2', pink:'#FF69B4', gold:'#FFD700', blue:'#00BFFF' }, bg: { 900:'#0a0612', 800:'#120a1f', 700:'#1a1030' } },
-  }},
-};
+(function(){ var s=localStorage.getItem('psmp_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); document.documentElement.dataset.theme=s; })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
-<body data-page="profile" class="bg-bg-900 text-gray-100 min-h-screen bg-grid">
-
-  <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-50 bg-bg-900/90 backdrop-blur border-b border-neon-purple/30">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="flex items-center justify-between h-16">
-        <a href="index.html" class="flex items-center gap-3 font-extrabold tracking-wide" style="min-width:0">
-          <span class="w-9 h-9 shrink-0" data-donk="36"></span>
-          <span class="text-xl truncate">
-            <span class="gradient-text">PidorSMP</span>
-            <span class="hidden sm:inline text-xs text-neon-blue align-middle ml-2">v1.21.11</span>
-          </span>
+<body data-page="profile">
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-avatar"><img src="assets/img/donk.jpg" alt="donk" data-donk-img></span>
+          <span>PidorSMP <small>v1.21.11</small></span>
         </a>
-        <button data-copy-ip class="text-xs md:text-sm px-3 py-2 rounded-lg bg-neon-purple/20 border border-neon-purple/60 hover:bg-neon-purple/40 transition font-semibold shrink-0" title="Скопировать IP">
-          <span class="sm:hidden">IP</span>
-          <span class="hidden sm:inline">pidorSMP.aternos.me:44087</span>
-        </button>
+        <div class="header-actions">
+          <button class="btn btn-sm" data-copy-ip title="Скопировать IP"><span class="hide-sm">pidorSMP.aternos.me:44087</span><span class="hide-lg">IP</span></button>
+          <button class="btn icon-btn" id="themeBtn" title="Сменить тему">🌙</button>
+        </div>
       </div>
-      <nav class="flex gap-1 overflow-x-auto scrollbar-thin pb-2 -mx-1 px-1">
-        <a data-nav="home"     href="index.html"    class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🏠 Главная</a>
-        <a data-nav="online"   href="online.html"   class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">👥 Кто играет</a>
-        <a data-nav="profile"  href="profile.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">👤 Профиль</a>
-        <a data-nav="updates"  href="updates.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🚀 Обновление</a>
-        <a data-nav="commands" href="commands.html" class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">⚡ Команды</a>
-        <a data-nav="economy"  href="economy.html"  class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">💰 Экономика</a>
-        <a data-nav="events"   href="events.html"   class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🎁 Ивенты</a>
-        <a data-nav="voice"    href="voice.html"    class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🎙 Войс-чат</a>
-        <a data-nav="tops"     href="tops.html"     class="nav-link px-3 py-2 rounded-lg border border-transparent whitespace-nowrap text-sm">🏆 Топы</a>
+      <nav class="nav">
+        <a data-nav="home"     href="index.html">Главная</a>
+        <a data-nav="online"   href="online.html">Кто играет</a>
+        <a data-nav="profile"  href="profile.html">Профиль</a>
+        <a data-nav="updates"  href="updates.html">Обновление</a>
+        <a data-nav="commands" href="commands.html">Команды</a>
+        <a data-nav="economy"  href="economy.html">Экономика</a>
+        <a data-nav="events"   href="events.html">Ивенты</a>
+        <a data-nav="voice"    href="voice.html">Войс-чат</a>
+        <a data-nav="tops"     href="tops.html">Топы</a>
       </nav>
     </div>
   </header>
 
-  <div id="toast" class="fixed left-1/2 -translate-x-1/2 top-20 z-[100] px-4 py-2 rounded-xl bg-bg-700 border border-neon-gold/70 text-neon-gold font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">IP скопирован!</div>
+  <div class="toast" id="toast">IP скопирован!</div>
 
-  <main class="max-w-6xl mx-auto px-4 pb-16">
-    <h1 class="text-2xl md:text-3xl font-black mt-6 mb-2"><span class="neon-text-p">Профиль / вход по нику</span></h1>
-    <p class="text-xs text-gray-500 mb-4">Проверка ника через Mojang API, «играл ли на сервере» и настройка визуала (префикс, значок, цвет). В статике сохраняется локально — при бэкенде уйдёт на сервер.</p>
+  <main class="container">
+    <h1 class="page-title">Профиль</h1>
+    <p class="lead">Входи по нику, смотри свою карточку и настраивай визуал: какой значок носить, какой префикс и цвет ника показывать.</p>
 
     <!-- Login form -->
-    <div id="loginWrap" class="max-w-md p-5 rounded-2xl bg-bg-800 border border-neon-purple/40">
-      <label class="block text-sm text-gray-300 mb-1" for="nickInput">Введите ник Minecraft</label>
-      <div class="flex gap-2">
-        <input id="nickInput" type="text" maxlength="16" placeholder="Например: mfaker_"
-               class="flex-1 px-3 py-2 rounded-lg bg-bg-700 border border-neon-blue/50 focus:outline-none focus:ring-2 focus:ring-neon-blue" autocomplete="off">
-        <button id="loginBtn" class="px-4 py-2 rounded-lg bg-neon-purple hover:bg-neon-purple/80 transition font-bold">Войти</button>
+    <div id="loginWrap" class="card" style="max-width:440px">
+      <label class="field-label" for="nickInput">Ник Minecraft</label>
+      <div class="form-row">
+        <input id="nickInput" class="input" type="text" maxlength="16" placeholder="Например: mfaker_" autocomplete="off">
+        <button id="loginBtn" class="btn btn-primary">Войти</button>
       </div>
-      <p id="loginMsg" class="text-sm mt-2 hidden"></p>
-      <p class="text-xs text-gray-500 mt-3">Формат: 3–16 символов (латиница, цифры, _). Если ник не найден или игрок не заходил на PidorSMP — выйдет понятное сообщение.</p>
+      <div class="msg" id="loginMsg"></div>
+      <p class="hint">Формат: 3–16 символов (латиница, цифры или _). Ник проверяется через Mojang API, а «играл ли ты на PidorSMP» — по базе. Это демо, без бэкенда данные хранятся локально.</p>
     </div>
 
     <!-- Profile card -->
-    <div id="profileCard" class="hidden mt-6 grid md:grid-cols-2 gap-6">
-      <div class="p-5 rounded-2xl bg-bg-800 border border-neon-pink/40">
-        <div class="flex items-center gap-4">
-          <img id="profAvatar" alt="аватар" class="w-20 h-20 rounded-xl bg-bg-700" onerror="this.replaceWith(donkAvatarEl())">
-          <div>
-            <div id="profNick" class="text-2xl font-black"></div>
-            <div id="profStatus" class="text-sm font-semibold text-gray-400"></div>
-            <button id="logoutBtn" class="mt-1 text-xs text-gray-400 hover:text-neon-pink underline">Выйти</button>
+    <div id="profileCard" class="hidden" style="margin-top:20px">
+      <div class="grid grid-2">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:72px;height:72px;border-radius:16px;overflow:hidden;flex-shrink:0;border:1px solid var(--border)">
+              <img id="profAvatar" src="" alt="аватар" style="width:100%;height:100%;object-fit:cover">
+            </div>
+            <div>
+              <div id="profNick" style="font-size:22px;font-weight:800"></div>
+              <div id="profStatus" class="msg"></div>
+              <button id="logoutBtn" class="btn btn-sm btn-ghost" style="margin-top:6px">Выйти</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;margin:18px 0;background:var(--surface-2);border-radius:12px;padding:8px">
+            <img id="profBody" src="" alt="скин" style="height:190px;object-fit:contain">
+          </div>
+          <div class="grid grid-2" style="gap:8px">
+            <div class="card" style="padding:10px 12px"><div style="font-size:12px;color:var(--muted)">Профессия</div><b id="profJob">—</b></div>
+            <div class="card" style="padding:10px 12px"><div style="font-size:12px;color:var(--muted)">Команда</div><b id="profTeam">—</b></div>
+            <div class="card" style="padding:10px 12px"><div style="font-size:12px;color:var(--muted)">Баланс</div><b id="profBalance">—</b></div>
+            <div class="card" style="padding:10px 12px"><div style="font-size:12px;color:var(--muted)">П-Монеты</div><b id="profPoints">—</b></div>
+            <div class="card" style="padding:10px 12px"><div style="font-size:12px;color:var(--muted)">Убийства</div><b id="profKills">—</b></div>
+            <div class="card" style="padding:10px 12px"><div style="font-size:12px;color:var(--muted)">Смерти</div><b id="profDeaths">—</b></div>
           </div>
         </div>
-        <div class="mt-4 flex justify-center">
-          <img id="profBody" alt="скин" class="image-pixelated bg-bg-700 rounded-lg" onerror="this.parentElement.appendChild(donkAvatarEl(96)); this.remove()">
+
+        <div class="card">
+          <h2>Визуал в игре</h2>
+          <p class="hint" style="margin-top:0">Синхронизация с игрой происходит через плагины (/badges, TAB, LuckPerms) при наличии бэкенда. Здесь — локальный предпросмотр.</p>
+          <label class="field-label" for="visNick">Отображаемое имя / префикс</label>
+          <input id="visNick" class="input" type="text" maxlength="24" placeholder="Например: [PidorSMP]">
+          <label class="field-label">Значок / бейдж (/badges)</label>
+          <div id="visBadges" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+          <div id="visPreview" style="margin-top:14px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;font-weight:700"></div>
+          <div style="display:flex;gap:8px;margin-top:16px">
+            <button id="saveVisualBtn" class="btn btn-primary" style="flex:1">Сохранить визуал</button>
+            <button id="resetVisualBtn" class="btn" style="flex:1">Сброс</button>
+          </div>
+          <div class="msg" id="visMsg"></div>
         </div>
-        <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
-          <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Профессия:</span> <span id="profJob" class="text-neon-gold">—</span></div>
-          <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Команда:</span> <span id="profTeam" class="text-neon-blue">—</span></div>
-          <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Баланс:</span> <span id="profBalance" class="text-neon-gold">—</span></div>
-          <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">П-Монеты:</span> <span id="profPoints" class="text-neon-purple">—</span></div>
-          <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Убийства:</span> <span id="profKills" class="text-neon-pink">—</span></div>
-          <div class="p-2 rounded-lg bg-bg-700"><span class="text-gray-400">Смерти:</span> <span id="profDeaths" class="text-gray-300">—</span></div>
-        </div>
-      </div>
-
-      <!-- Visual customization -->
-      <div class="p-5 rounded-2xl bg-bg-800 border border-neon-gold/40">
-        <h2 class="text-lg font-black text-neon-gold">Визуал в игре</h2>
-        <p class="text-xs text-gray-500 mb-3">Синхронизация с игрой через /badges, TAB и LuckPerms при наличии бэкенда. Здесь — предпросмотр и локальное сохранение (демо).</p>
-
-        <label class="block text-sm mt-3">Отображаемое имя / префикс</label>
-        <input id="visNick" type="text" maxlength="24" class="mt-1 w-full px-3 py-2 rounded-lg bg-bg-700 border border-neon-purple/50 focus:outline-none focus:ring-2 focus:ring-neon-purple">
-
-        <label class="block text-sm mt-3">Значок / бейдж (/badges)</label>
-        <div id="visBadges" class="mt-1 flex flex-wrap gap-2"></div>
-
-        <label class="block text-sm mt-3">Цвет ника / префикса</label>
-        <div id="visColors" class="mt-1 flex flex-wrap gap-2 items-center">
-          <button data-color="#8A2BE2" title="фиолетовый" class="w-8 h-8 rounded-full" style="background:#8A2BE2"></button>
-          <button data-color="#FF69B4" title="розовый" class="w-8 h-8 rounded-full" style="background:#FF69B4"></button>
-          <button data-color="#FFD700" title="жёлтый" class="w-8 h-8 rounded-full" style="background:#FFD700"></button>
-          <button data-color="#00BFFF" title="синий" class="w-8 h-8 rounded-full" style="background:#00BFFF"></button>
-          <label class="flex items-center gap-1 text-sm">HEX <input id="visColorHex" type="text" value="#8A2BE2" maxlength="7" class="w-20 px-2 py-1 rounded bg-bg-700 border border-gray-600"></label>
-        </div>
-
-        <label class="block text-sm mt-3">Косметика (опционально)</label>
-        <div class="mt-1 flex flex-wrap gap-2">
-          <label class="flex items-center gap-1 text-sm"><input type="checkbox" class="toggle-cosm accent-neon-pink"> Шапка</label>
-          <label class="flex items-center gap-1 text-sm"><input type="checkbox" class="toggle-cosm accent-neon-gold"> Плащ</label>
-          <label class="flex items-center gap-1 text-sm"><input type="checkbox" class="toggle-cosm accent-neon-blue"> Частицы</label>
-        </div>
-
-        <div id="visPreview" class="mt-4 p-3 rounded-xl bg-bg-700 text-lg"></div>
-
-        <div class="mt-4 flex gap-2">
-          <button id="saveVisualBtn" class="flex-1 px-3 py-2 rounded-lg bg-neon-gold text-black font-bold hover:bg-yellow-400 transition">Сохранить визуал</button>
-          <button id="resetVisualBtn" class="px-3 py-2 rounded-lg bg-bg-700 border border-gray-600 text-sm hover:bg-bg-800 transition">Сброс</button>
-        </div>
-        <p id="visMsg" class="text-xs mt-2 hidden"></p>
       </div>
     </div>
+
+    <h2 class="page-title" style="margin-top:34px">Все значки сервера</h2>
+    <p class="lead">Получаются за достижения: открытие сервера, заход в год, донат, бета-тест и убийства. Надеть значок — команда <code>/badges</code>.</p>
+    <div class="grid grid-3" id="badgesList"></div>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-neon-purple/30 bg-bg-800/60">
-    <div class="max-w-6xl mx-auto px-4 py-6 text-center text-sm text-gray-400">
-      <p class="font-bold"><span class="gradient-text">PidorSMP</span> — Minecraft v1.21.11</p>
-      <p class="mt-1">IP: <button data-copy-ip class="text-neon-blue hover:underline">pidorSMP.aternos.me:44087</button></p>
-      <p class="mt-1 text-xs text-gray-600">Хостинг: Aternos · Фан-сайт, не аффилирован с Mojang/Microsoft</p>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="copy"><b>PidorSMP</b> — Minecraft v1.21.11 · IP: <button data-copy-ip style="background:none;border:none;color:var(--accent-text);font:inherit;cursor:pointer">pidorSMP.aternos.me:44087</button></div>
+      <div class="copy">Хостинг: Aternos. Нужен голосовой чат? <a href="voice.html">Узнай, как настроить</a></div>
+      <div class="copy">Подпишись на <a href="https://max.ru/join/DN27h6RYePJF9bYaRpKdtENzoHv5yMEeMvJWUiX7-DM" target="_blank" rel="noopener">MAX-группу сервера →</a></div>
+      <div class="footer-attr">Фото маскота: Wikimedia Commons (Даниил «donk» Крышковец), CC BY-SA. Фан-сайт, не аффилирован с Mojang/Microsoft.</div>
     </div>
   </footer>
 
