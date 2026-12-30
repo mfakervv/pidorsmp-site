@@ -136,31 +136,71 @@ app.delete('/api/news/:id', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/tops', (req, res) => {
-  res.json({
-    players: [
-      { title: 'Богатейшие', data: [{ name: 'M0nesyXDonk', val: '12 340 Минитов' }, { name: 'Nirf676767', val: '8 950 Минитов' }, { name: 'mfaker_', val: '7 620 Минитов' }, { name: 'kosctya67', val: '4 100 Минитов' }] },
-      { title: 'По убийствам', data: [{ name: 'mfaker_', val: '47 убийств' }, { name: 'M0nesyXDonk', val: '39 убийств' }, { name: 'kosctya67', val: '25 убийств' }, { name: 'Nirf676767', val: '18 убийств' }] },
-    ],
-    clans: [
-      { title: '💰 По деньгам', data: [{ name: '🗡 Донкары', tag: 'DK', val: '48 200 Минитов' }, { name: '👑 Легион', tag: 'LG', val: '35 900 Минитов' }, { name: '🛡 Бастион', tag: 'BS', val: '12 800 Минитов' }] },
-      { title: '⚔️ По убийствам', data: [{ name: '🗡 Донкары', tag: 'DK', val: '214 убийств' }, { name: '👑 Легион', tag: 'LG', val: '187 убийств' }, { name: '⚔ Nevermore', tag: 'NV', val: '163 убийств' }] },
-    ],
+/* ---------- реальная статистика от сервера ----------
+   Ингест: POST /api/stats с заголовком X-Stats-Token (= env STATS_TOKEN).
+   Тело: { players:[{name,balance,kills,deaths,missions,clan}], clans:[{name,tag,money,kills,missions,members}], updatedAt? }
+   Пока данных нет, API отдаёт пустые списки и флаг hasData:false — сайт не должен показывать выдуманные цифры. */
+const STATS_TOKEN = process.env.STATS_TOKEN || '';
+app.post('/api/stats', (req, res) => {
+  if (!STATS_TOKEN) return res.status(503).json({ error: 'STATS_TOKEN не задан на сервере' });
+  if (req.get('X-Stats-Token') !== STATS_TOKEN) return res.status(401).json({ error: 'bad token' });
+  const b = req.body || {};
+  const players = Array.isArray(b.players) ? b.players.slice(0, 500) : [];
+  const clans = Array.isArray(b.clans) ? b.clans.slice(0, 200) : [];
+  db.stats = {
+    players: players.map(p => ({
+      name: String(p.name || '').slice(0, 16),
+      balance: Number(p.balance) || 0,
+      kills: Number(p.kills) || 0,
+      deaths: Number(p.deaths) || 0,
+      missions: Number(p.missions) || 0,
+      clan: String(p.clan || '').slice(0, 40),
+    })).filter(p => p.name),
+    clans: clans.map(c => ({
+      name: String(c.name || '').slice(0, 40),
+      tag: String(c.tag || '').slice(0, 8),
+      money: Number(c.money) || 0,
+      kills: Number(c.kills) || 0,
+      missions: Number(c.missions) || 0,
+      members: Number(c.members) || 0,
+    })).filter(c => c.name),
     updatedAt: new Date().toISOString(),
-  });
+  };
+  saveDb();
+  res.json({ ok: true, players: db.stats.players.length, clans: db.stats.clans.length });
 });
-app.get('/api/clans', (req, res) => {
-  res.json(db.clansList || {
-    clans: [
-      { name: '🗡 Донкары', tag: 'DK', money: 48200, kills: 214, missions: 42, members: 9 },
-      { name: '👑 Легион', tag: 'LG', money: 35900, kills: 187, missions: 36, members: 12 },
-      { name: '⚔ Nevermore', tag: 'NV', money: 21400, kills: 163, missions: 28, members: 7 },
-      { name: '🛡 Бастион', tag: 'BS', money: 12800, kills: 91, missions: 19, members: 5 },
-      { name: '🐺 Хорда', tag: 'HR', money: 7400, kills: 64, missions: 12, members: 6 },
-    ],
+app.get('/api/stats', (req, res) => {
+  const s = db.stats || null;
+  res.json({
+    hasData: !!(s && (s.players.length || s.clans.length)),
+    players: s ? s.players : [],
+    clans: s ? s.clans : [],
+    updatedAt: s ? s.updatedAt : null,
   });
 });
 
+app.get('/api/tops', (req, res) => {
+  const s = db.stats || { players: [], clans: [] };
+  const top = (arr, key, fmt, n) => arr.slice().sort((x, y) => (y[key] || 0) - (x[key] || 0)).slice(0, n).filter(x => (x[key] || 0) > 0).map(x => ({ name: x.name, val: fmt(x) }));
+  res.json({
+    hasData: !!(s.players.length || s.clans.length),
+    players: [
+      { title: 'Богатейшие', data: top(s.players, 'balance', p => p.balance + ' Минитов', 10) },
+      { title: 'По убийствам', data: top(s.players, 'kills', p => p.kills + ' убийств', 10) },
+      { title: 'По миссиям', data: top(s.players, 'missions', p => p.missions + ' миссий', 10) },
+    ],
+    clans: [
+      { title: 'По деньгам', data: top(s.clans, 'money', c => c.money + ' Минитов', 10) },
+      { title: 'По убийствам', data: top(s.clans, 'kills', c => c.kills + ' убийств', 10) },
+      { title: 'По миссиям', data: top(s.clans, 'missions', c => c.missions + ' миссий', 10) },
+    ],
+    updatedAt: s.updatedAt || null,
+  });
+});
+app.get('/api/clans', (req, res) => {
+  const s = db.stats || { clans: [] };
+  res.json({ clans: s.clans });
+});
 app.get('/api/drops', (req, res) => {
   res.json({ drops: db.drops || [] });
 });

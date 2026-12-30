@@ -178,38 +178,25 @@ function avatarFallback() {
 }
 
 /* ---------- топы ---------- */
-const TOPS = [
-  { title:'Богатейшие', icon:'💰', cls:'badge-y', data:[
-      {name:'M0nesyXDonk', val:'12 340 Минитов'},
-      {name:'Nirf676767',  val:'8 950 Минитов'},
-      {name:'mfaker_',     val:'7 620 Минитов'},
-      {name:'kosctya67',   val:'4 100 Минитов'}]},
-  { title:'По убийствам', icon:'⚔️', cls:'badge-r', data:[
-      {name:'mfaker_',     val:'47 убийств'},
-      {name:'M0nesyXDonk', val:'39 убийств'},
-      {name:'kosctya67',   val:'25 убийств'},
-      {name:'Nirf676767',  val:'18 убийств'}]},
-  { title:'По миссиям', icon:'🎯', cls:'badge-b', data:[
-      {name:'Nirf676767',  val:'7/8 миссий'},
-      {name:'M0nesyXDonk', val:'5/8 миссий'},
-      {name:'mfaker_',     val:'4/8 миссий'},
-      {name:'kosctya67',   val:'2/8 миссий'}]},
-];
-function renderTops() {
-  const g = $('#topsGrid'); if (!g) return;
-  g.innerHTML = TOPS.map(t => `
-    <div class="card">
-      <h2>${t.icon} ${esc(t.title)}</h2>
-      <div style="display:grid;gap:4px">
-        ${t.data.map((p,i) => `
-          <div class="top-row">
-            <div class="top-rank">${i+1}</div>
-            <div class="top-avatar"><img src="https://mc-heads.net/avatar/${encodeURIComponent(p.name)}/32" alt="" loading="lazy" onerror="this.replaceWith(avatarFallback())"></div>
-            <div class="top-name">${esc(p.name)}</div>
-            <div class="top-val">${esc(p.val)}</div>
-          </div>`).join('')}
-      </div>
-    </div>`).join('');
+/* ---------- топы игроков и кланов: только реальные данные с бекенда ---------- */
+const EMPTY_NOTE = 'Данных пока нет. Статистика появится после выгрузки с сервера.';
+function topCard(title, rows) {
+  if (!rows || !rows.length) {
+    return '<div class="card"><h2>' + esc(title) + '</h2><p class="hint">' + EMPTY_NOTE + '</p></div>';
+  }
+  const items = rows.map((p, i) =>
+    '<div class="top-row"><div class="top-rank">' + (i + 1) + '</div>' +
+    '<div class="top-name">' + esc(p.name) + '</div>' +
+    '<div class="top-val">' + esc(p.val) + '</div></div>'
+  ).join('');
+  return '<div class="card"><h2>' + esc(title) + '</h2><div style="display:grid;gap:4px">' + items + '</div></div>';
+}
+async function renderTops() {
+  const data = await apiGet('/api/tops');
+  const g = $('#topsGrid');
+  if (!g) return;
+  const pl = (data && data.players) || [];
+  g.innerHTML = pl.length ? pl.map(t => topCard(t.title, t.data)).join('') : topCard('Игроки', []);
 }
 
 /* ---------- команды ---------- */
@@ -321,33 +308,16 @@ function renderNewsTeaser() {
 }
 
 /* ---------- кланы (UltimateTeams — демо, правятся/показ в профиле) ---------- */
-const CLAN_PRESETS = ['🗡 Донкары', '👑 Легион', '⚔ Nevermore', '🛡 Бастион', '🐺 Хорда', '— без клана'];
-const CLANS = [
-  { name:'🗡 Донкары', tag:'DK', money:48200, kills:214, missions:42, members:9, color:'#58a6ff' },
-  { name:'👑 Легион',  tag:'LG', money:35900, kills:187, missions:36, members:12, color:'#f778ba' },
-  { name:'⚔ Nevermore', tag:'NV', money:21400, kills:163, missions:28, members:7, color:'#7ee787' },
-  { name:'🛡 Бастион', tag:'BS', money:12800, kills:91,  missions:19, members:5, color:'#d2a8ff' },
-  { name:'🐺 Хорда',   tag:'HR', money:7400,  kills:64,  missions:12, members:6, color:'#ffa657' },
-];
-function renderClanTops() {
-  const wrap = $('#clanTops'); if (!wrap) return;
-  const by = (key) => [...CLANS].sort((a,b) => b[key]-a[key]);
-  const card = (title, list, fmt) => `
-    <div class="card">
-      <h2>${title}</h2>
-      <div style="display:grid;gap:4px">
-        ${list.map((c,i) => `
-          <div class="top-row">
-            <div class="top-rank">${i+1}</div>
-            <div style="width:12px;height:12px;background:${c.color};border:2px solid var(--border-dark);flex-shrink:0"></div>
-            <div class="top-name">${esc(c.name)} <span style="color:var(--muted)">[${esc(c.tag)}]</span></div>
-            <div class="top-val">${fmt(c)}</div>
-          </div>`).join('')}
-      </div>
-    </div>`;
-  wrap.innerHTML = card('💰 Кланы по деньгам', by('money'), c => c.money.toLocaleString('ru-RU')+' Минитов')
-    + card('⚔️ Кланы по убийствам', by('kills'), c => c.kills+' убийств')
-    + card('🎯 Кланы по миссиям', by('missions'), c => c.missions+' миссий');
+let CLAN_PRESETS = ['— без клана'];
+async function renderClanTops() {
+  const wrap = $('#clanTops');
+  const data = await apiGet('/api/tops');
+  const cl = (data && data.clans) || [];
+  if (wrap) wrap.innerHTML = cl.length ? cl.map(t => topCard(t.title, t.data)).join('') : topCard('Кланы', []);
+  const list = await apiGet('/api/clans');
+  if (list && Array.isArray(list.clans) && list.clans.length) {
+    CLAN_PRESETS = list.clans.map(c => c.name).concat(['— без клана']);
+  }
 }
 
 /* ---------- галерея скинов (полные скины mc-heads) ---------- */
@@ -556,7 +526,7 @@ function openProfile(nick) {
   vis = saved || { nick:'', badge:'opening', color:'accent', clan:'' };
   const onlineNicks = ['M0nesyXDonk','Nirf676767','mfaker_','kosctya67'];
   const isOnline = onlineNicks.includes(nick);
-  const stats = { job:'Шахтёр', team:'—', balance: Math.floor(Math.random()*5000)+500, points: Math.floor(Math.random()*150), kills: Math.floor(Math.random()*80), deaths: Math.floor(Math.random()*60) };
+  const stats = { job:'—', team:'—', balance:'—', points:'—', kills:'—', deaths:'—' };
   $('#loginWrap').classList.add('hidden');
   $('#profileCard').classList.remove('hidden');
   $('#profNick').textContent = nick;
@@ -570,6 +540,15 @@ function openProfile(nick) {
   $('#profPoints').textContent = stats.points + ' П-Монет';
   $('#profKills').textContent = stats.kills;
   $('#profDeaths').textContent = stats.deaths;
+  // реальные цифры игрока с бекенда (если выгрузка есть), иначе прочерки
+  apiGet('/api/stats').then(s => {
+    const me = s && Array.isArray(s.players) ? s.players.find(p => p.name.toLowerCase() === nick.toLowerCase()) : null;
+    if (!me) return;
+    $('#profBalance').textContent = me.balance + ' Минитов';
+    $('#profKills').textContent = me.kills;
+    $('#profDeaths').textContent = me.deaths;
+    if (me.clan) $('#profTeam').textContent = me.clan;
+  });
   $('#visNick').value = vis.nick || '';
   renderBadges();
   renderClanSelect();
