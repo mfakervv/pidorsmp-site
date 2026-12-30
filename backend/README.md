@@ -41,6 +41,24 @@ npm start          # http://localhost:3777
 
 После деплоя на сайт нужно указать URL бекенда — подробнее в `assets/js/app.js` (константа `BACKEND_URL`, по умолчанию пусто = берётся с того же хоста `/api`).
 
+## Реальная статистика (Skript)
+
+1. Положи `aternos-control/skript/stats-export.sk` в папку Skript сервера и выполни `sk reload stats-export.sk`.
+2. Игра собирает баланс, убийства, смерти и клан. Команда `/exportstats` (оп) пишет строки `STAT;ник;баланс;убийства;смерти;клан` в лог.
+3. Скопируй эти строки из `logs/latest.log` и отправь на бекенд:
+
+```bash
+curl -X POST https://<твой-бекенд>/api/stats/text \
+  -H "X-Stats-Token: <STATS_TOKEN>" -H "Content-Type: text/plain" \
+  --data-binary @stats.txt
+```
+
+Альтернатива — `POST /api/stats` с JSON `{players:[...], clans:[...]}`.
+
+`STATS_TOKEN` задаётся переменной окружения на хостинге бекенда. Без неё запись отключена.
+
+**Важно:** скрипт написан без проверки на живом сервере. Синтаксис баланса Vault и плейсхолдер UltimateTeams (`%%ultimateteams_teamName%%`) могут потребовать правки.
+
 ## Данные
 
 Хранятся в `backend/data/db.json` (автосоздаётся при первом запуске). Не коммитится.

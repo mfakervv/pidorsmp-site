@@ -141,10 +141,7 @@ app.delete('/api/news/:id', (req, res) => {
    Тело: { players:[{name,balance,kills,deaths,missions,clan}], clans:[{name,tag,money,kills,missions,members}], updatedAt? }
    Пока данных нет, API отдаёт пустые списки и флаг hasData:false — сайт не должен показывать выдуманные цифры. */
 const STATS_TOKEN = process.env.STATS_TOKEN || '';
-app.post('/api/stats', (req, res) => {
-  if (!STATS_TOKEN) return res.status(503).json({ error: 'STATS_TOKEN не задан на сервере' });
-  if (req.get('X-Stats-Token') !== STATS_TOKEN) return res.status(401).json({ error: 'bad token' });
-  const b = req.body || {};
+function saveStats(b) {
   const players = Array.isArray(b.players) ? b.players.slice(0, 500) : [];
   const clans = Array.isArray(b.clans) ? b.clans.slice(0, 200) : [];
   db.stats = {
@@ -167,7 +164,32 @@ app.post('/api/stats', (req, res) => {
     updatedAt: new Date().toISOString(),
   };
   saveDb();
-  res.json({ ok: true, players: db.stats.players.length, clans: db.stats.clans.length });
+  return { ok: true, players: db.stats.players.length, clans: db.stats.clans.length };
+}
+app.post('/api/stats', (req, res) => {
+  if (!STATS_TOKEN) return res.status(503).json({ error: 'STATS_TOKEN не задан на сервере' });
+  if (req.get('X-Stats-Token') !== STATS_TOKEN) return res.status(401).json({ error: 'bad token' });
+  res.json(saveStats(req.body || {}));
+});
+/* Принимает сырые строки из лога Skript: STAT;ник;баланс;убийства;смерти;клан
+   POST /api/stats/text, text/plain, тот же заголовок X-Stats-Token. */
+app.post('/api/stats/text', express.text({ type: '*/*', limit: '512kb' }), (req, res) => {
+  if (!STATS_TOKEN) return res.status(503).json({ error: 'STATS_TOKEN не задан на сервере' });
+  if (req.get('X-Stats-Token') !== STATS_TOKEN) return res.status(401).json({ error: 'bad token' });
+  const lines = String(req.body || '').split(/\r?\n/).filter(l => l.startsWith('STAT;'));
+  const players = lines.map(l => {
+    const [, name, bal, kills, deaths, clan] = l.split(';');
+    return { name, balance: bal, kills, deaths, missions: 0, clan: clan || '' };
+  });
+  const clanMap = {};
+  players.forEach(p => {
+    if (!p.clan) return;
+    const c = clanMap[p.clan] || (clanMap[p.clan] = { name: p.clan, tag: '', money: 0, kills: 0, missions: 0, members: 0 });
+    c.money += Number(p.balance) || 0;
+    c.kills += Number(p.kills) || 0;
+    c.members += 1;
+  });
+  res.json(saveStats({ players, clans: Object.values(clanMap) }));
 });
 app.get('/api/stats', (req, res) => {
   const s = db.stats || null;
