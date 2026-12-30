@@ -539,12 +539,11 @@ svg.donk-fallback { width: 100%; height: 100%; display: block; }
 .max-card { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .max-logo {
   width: 72px; height: 72px; flex-shrink: 0;
-  border: 3px solid var(--border-dark);
-  background: #fff;
-  border-radius: 4px;
+  border-radius: 50%;
   overflow: hidden;
+  border: 3px solid var(--border-dark);
 }
-.max-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.max-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .max-text { flex: 1; min-width: 200px; }
 .max-text h2 { margin: 0 0 4px; }
 

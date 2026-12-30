@@ -4,6 +4,40 @@ const $  = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ---------- бекенд ----------
+   Пусто = работаем только на локальных данных (GitHub Pages).
+   Укажи URL, где запущен backend/server.js, например 'https://pidorsmp-api.onrender.com'. */
+const BACKEND_URL = '';
+async function apiGet(path) {
+  if (!BACKEND_URL) return null;
+  try {
+    const r = await fetch(BACKEND_URL.replace(/\/$/, '') + path, { cache: 'no-store' });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+async function apiSend(method, path, body) {
+  if (!BACKEND_URL) return null;
+  try {
+    const r = await fetch(BACKEND_URL.replace(/\/$/, '') + path, {
+      method, headers: { 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+// подтягиваем новости и аирдропы с бекенда, если он задан
+async function syncFromBackend() {
+  if (!BACKEND_URL) return;
+  const news = await apiGet('/api/news');
+  if (Array.isArray(news) && news.length) LS.set('news', news);
+  const drops = await apiGet('/api/drops');
+  if (drops && Array.isArray(drops.drops) && drops.drops.length) {
+    const el = document.getElementById('dropList');
+    if (el) { window.DROP_ANNOUNCE_SERVER = drops.drops; }
+  }
+}
+
 /* ---------- тема (светлая/тёмная) ---------- */
 (function applyThemeOnLoad() {
   const saved = localStorage.getItem('psmp_theme');
@@ -383,7 +417,8 @@ const DROP_ANNOUNCE = [
 ];
 function renderDropAnnonces() {
   const wrap = $('#dropList'); if (!wrap) return;
-  wrap.innerHTML = DROP_ANNOUNCE.map(d => `
+  const list = window.DROP_ANNOUNCE_SERVER || DROP_ANNOUNCE;
+  wrap.innerHTML = list.map(d => `
     <div class="player" style="justify-content:space-between">
       <div style="display:flex;align-items:center;gap:12px">
         <span class="chip" style="min-width:52px">${esc(d.time)}</span>
@@ -563,7 +598,7 @@ function initProfile() {
     const m = $('#visMsg');
     if (m) { m.textContent = 'Визуал и клан сохранены. При наличии бэкенда уйдёт POST /api/profile/'+currentNick; m.className='msg msg-ok'; }
     syncProfileClan();
-    try { fetch('/api/profile/'+encodeURIComponent(currentNick), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(vis)}).catch(()=>{}); } catch(e){}
+    apiSend('PUT', '/api/profile/' + encodeURIComponent(currentNick), { vis });
   });
   if ($('#resetVisualBtn')) $('#resetVisualBtn').addEventListener('click', () => {
     vis = { nick:'', badge:'opening', color:'accent', clan:'' };
@@ -707,8 +742,9 @@ function initReveal() {
 }
 
 /* ---------- init ---------- */
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   bindDonkFallbacks(document);
+  await syncFromBackend();
   loadOnline();
   renderTops();
   renderClanTops();
