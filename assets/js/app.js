@@ -686,6 +686,24 @@ function adminAddNews() {
   renderAdminNews();
   showToast('Новость добавлена');
 }
+// импорт строк STAT; из лога Skript на бекенд
+async function adminImportStats() {
+  const msg = $('#importMsg');
+  const text = ($('#importText')?.value || '').trim();
+  const token = ($('#importToken')?.value || '').trim();
+  const say = (t, ok) => { if (msg) { msg.className = 'msg ' + (ok ? 'msg-ok' : 'msg-err'); msg.textContent = t; } };
+  if (!BACKEND_URL) return say('Бекенд не подключён: впиши BACKEND_URL в assets/js/app.js', false);
+  if (!token) return say('Укажи токен STATS_TOKEN', false);
+  if (!/STAT;/.test(text)) return say('В тексте нет строк STAT;', false);
+  try {
+    const r = await fetch(BACKEND_URL.replace(/\/$/, '') + '/api/stats/text', {
+      method: 'POST', headers: { 'Content-Type': 'text/plain', 'X-Stats-Token': token }, body: text,
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) return say('Ошибка: ' + (data.error || r.status), false);
+    say(`Готово: игроков ${data.players}, кланов ${data.clans}`, true);
+  } catch (e) { say('Нет связи с бекендом', false); }
+}
 function initAdmin() {
   if (!$('#adminLoginBox') && !$('#adminPanel')) return;
   const authed = adminAuthed();
@@ -696,6 +714,7 @@ function initAdmin() {
   $('#adminPass')?.addEventListener('keydown', e => { if (e.key==='Enter') adminLogin(); });
   $('#adminLogoutBtn')?.addEventListener('click', adminLogout);
   $('#adminAddNewsBtn')?.addEventListener('click', adminAddNews);
+  $('#importStatsBtn')?.addEventListener('click', adminImportStats);
 }
 
 /* ---------- плавное появление (снизу-вверх) ---------- */

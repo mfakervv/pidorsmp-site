@@ -95,6 +95,17 @@
         <button id="adminAddNewsBtn" class="btn btn-primary" style="margin-top:12px">Опубликовать</button>
       </div>
 
+      <div class="card" style="margin-top:14px">
+        <h2>📊 Импорт статистики с сервера</h2>
+        <p class="hint" style="margin-top:0">Выполни на сервере <code>/exportstats</code>, скопируй строки <code>STAT;...</code> из <code>logs/latest.log</code> и вставь сюда. Нужен адрес бекенда (<code>BACKEND_URL</code> в app.js) и токен (<code>STATS_TOKEN</code>).</p>
+        <label class="field-label">Токен STATS_TOKEN</label>
+        <input id="importToken" class="input" type="password" placeholder="токен бекенда">
+        <label class="field-label">Строки из лога</label>
+        <textarea id="importText" class="input" rows="6" placeholder="STAT;mfaker_;7620;47;3;[DK]"></textarea>
+        <button id="importStatsBtn" class="btn btn-primary" style="margin-top:12px">Отправить на бекенд</button>
+        <div class="msg" id="importMsg"></div>
+      </div>
+
       <div class="card" style="margin-top:14px;overflow-x:auto">
         <h2>📰 Все новости</h2>
         <table class="admin-table">
